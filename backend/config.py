@@ -13,6 +13,10 @@ class Settings(BaseSettings):
     # Fallback LLM (Groq) — used automatically when Gemini hits quota
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-20b"
+    # Fallback for rules questions. The gpt-oss models told users they would get
+    # 50% back when cancelling 3 hours before departure; the rule is no refund.
+    # The model must accept reasoning_effort="none".
+    groq_rules_model: str = "qwen/qwen3.8-27b"
 
     # How much the model thinks before answering a rules question: minimal, low,
     # medium or high. gemini-3.1-flash-lite defaults to minimal, which sometimes

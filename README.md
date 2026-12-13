@@ -48,7 +48,7 @@ flowchart LR
 | Component | Implementation |
 |---|---|
 | Orchestration | LangGraph: an intent router sends each message to a train agent (tool calling), a RAG agent or a chat agent |
-| LLM | Google Gemini, with automatic fallback to Groq (`openai/gpt-oss-20b`) on quota errors, overload or timeouts |
+| LLM | Google Gemini, with automatic fallback to Groq on quota errors, overload or timeouts: `openai/gpt-oss-20b` for trains and chat, `qwen/qwen3.8-27b` for rules questions |
 | Timetable | 186k stops from the 2017 Indian Railways dataset in an indexed SQLite file; one SQL self-join finds direct trains |
 | Live status | RailRadar API, optional; cached for 5 minutes and capped at a monthly request budget so the free plan (100 requests/month) is never exceeded |
 | Retrieval | `BAAI/bge-small-en-v1.5` embeddings in Qdrant Cloud + BM25 keyword search, merged with Reciprocal Rank Fusion |
@@ -118,7 +118,7 @@ Notes:
 
 ### Tests
 
-93 pytest tests cover station and city-name resolution, direct-train search and de-duplication, midnight-crossing durations, ranking, the SQLite build, the RailRadar client (mocked: caching, budget, rate limits, errors), chat memory, the LLM fallback, the RAG answer step, and the evaluation metrics.
+110 pytest tests cover station and city-name resolution, direct-train search and de-duplication, midnight-crossing durations, ranking, the SQLite build, the RailRadar client (mocked: caching, budget, rate limits, errors), chat memory, the LLM fallback, the RAG answer step, and the evaluation metrics.
 
 ---
 
@@ -153,7 +153,8 @@ RAILRADAR_API_KEY=...       # optional
 | Optional setting | Default | Purpose |
 |---|---|---|
 | `GEMINI_MODEL` | `gemini-3.1-flash-lite` | Primary LLM |
-| `GROQ_MODEL` | `openai/gpt-oss-20b` | Fallback LLM |
+| `GROQ_MODEL` | `openai/gpt-oss-20b` | Fallback LLM for trains and chat |
+| `GROQ_RULES_MODEL` | `qwen/qwen3.8-27b` | Fallback LLM for rules questions; must accept `reasoning_effort=none` |
 | `RAG_REASONING_EFFORT` | `medium` | How much the LLM reasons before a rules answer; empty to turn off |
 | `RAILRADAR_MONTHLY_BUDGET` | `90` | Live-status requests allowed per month |
 | `MODEL_THREADS` | `1` | ONNX threads; raise for faster reranking on bigger machines |
@@ -179,7 +180,7 @@ Open http://localhost:8501.
 ### 6. Test and evaluate
 
 ```bash
-pytest                                          # 93 tests, no API keys needed
+pytest                                          # 110 tests, no API keys needed
 python -m eval.eval_retrieval                   # retrieval comparison, no LLM calls
 python -m eval.eval_retrieval --vector qdrant   # same, against the live Qdrant collection
 python -m eval.eval_intent                      # intent router (1 LLM call per example)

@@ -42,7 +42,7 @@ Settings are managed by `pydantic-settings` (`BaseSettings`). All fields are pop
 `extra = "ignore"` is set, so unknown environment variables do not cause errors.
 
 Required fields (no default): `gemini_api_key`.  
-Optional fields (have defaults): `gemini_model`, `groq_api_key`, `groq_model`, `app_name`, `app_version`.
+Optional fields (have defaults): `gemini_model`, `groq_api_key`, `groq_model`, `groq_rules_model`, `app_name`, `app_version`.
 
 ### LLM Service (`llm_service.py`)
 
@@ -51,6 +51,7 @@ The `FallbackLLM` class wraps a primary (`ChatGoogleGenerativeAI`) and optional 
 - Exposes `.invoke()`, `.bind_tools()`, and `.with_structured_output()` to act as a drop-in LangChain chat model.
 - Detects quota errors using string matching on the exception message (`429`, `RESOURCE_EXHAUSTED`, `quota`, `rate limit`).
 - Falls back transparently to Groq when Gemini hits a quota limit.
+- Has a second instance, `rules_llm`, for rules questions. Its fallback is `qwen/qwen3.8-27b`, because the `gpt-oss` models misread refund deadlines. The fallback prompt also states which time range applies, worked out in code (`backend/rag/time_check.py`).
 
 Three LLM variants are derived from `FallbackLLM`:
 
@@ -58,6 +59,7 @@ Three LLM variants are derived from `FallbackLLM`:
 |---|---|
 | `llm` | Base LLM used by agents |
 | `intent_llm` | `llm.with_structured_output(UserIntent)` — returns a typed `UserIntent` object |
+| `rules_llm` | Rules answers; same Gemini primary, different Groq fallback |
 
 ### Multi-Agent Graph (`tool_graph.py`)
 

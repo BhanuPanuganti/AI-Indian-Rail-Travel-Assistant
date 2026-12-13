@@ -44,6 +44,7 @@ _gemini_llm = ChatGoogleGenerativeAI(
 # ---------------------------------------------------------------------------
 
 _groq_llm = None
+_groq_rules_llm = None
 
 if settings.groq_api_key:
     try:
@@ -52,6 +53,16 @@ if settings.groq_api_key:
             model=settings.groq_model,
             api_key=settings.groq_api_key,
             max_tokens=8192,
+            max_retries=1,
+            timeout=LLM_REQUEST_TIMEOUT_SECONDS,
+        )
+        # Free tier: about 1,000 output tokens a minute for this model, and the
+        # limit counts max_tokens, so keep it small and leave reasoning off.
+        _groq_rules_llm = ChatGroq(
+            model=settings.groq_rules_model,
+            api_key=settings.groq_api_key,
+            max_tokens=700,
+            temperature=0,  # at the default, the refund range varied between runs
             max_retries=1,
             timeout=LLM_REQUEST_TIMEOUT_SECONDS,
         )
@@ -116,7 +127,8 @@ class FallbackLLM:
         self._primary = primary
         self._fallback = fallback
 
-    def invoke(self, messages, **kwargs):
+    def invoke(self, messages, fallback_messages=None, fallback_kwargs=None, **kwargs):
+        """fallback_messages / fallback_kwargs replace messages / kwargs for the fallback."""
         LLM_STATS["calls"] += 1
         try:
             result = self._primary.invoke(messages, **kwargs)
@@ -124,7 +136,10 @@ class FallbackLLM:
             if should_fall_back(exc) and self._fallback:
                 print(f"⚡ Gemini unavailable — switching to Groq fallback. ({str(exc)[:160]})")
                 LLM_STATS["fallbacks"] += 1
-                result = self._fallback.invoke(messages, **kwargs)
+                result = self._fallback.invoke(
+                    messages if fallback_messages is None else fallback_messages,
+                    **(kwargs if fallback_kwargs is None else fallback_kwargs),
+                )
             else:
                 LLM_STATS["errors"] += 1
                 raise
@@ -143,5 +158,8 @@ class FallbackLLM:
 
 
 llm = FallbackLLM(_gemini_llm, _groq_llm)
+
+# Rules questions use their own fallback model (see groq_rules_model).
+rules_llm = FallbackLLM(_gemini_llm, _groq_rules_llm)
 
 intent_llm = llm.with_structured_output(UserIntent)

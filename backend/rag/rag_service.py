@@ -12,22 +12,41 @@ for candidate in [Path(__file__).resolve().parent, *Path(__file__).resolve().par
 
 try:
     from backend.rag.reranker import rerank
+    from backend.rag.time_check import time_check
 except ModuleNotFoundError:
     from rag.reranker import rerank
+    from rag.time_check import time_check
 
 try:
     from backend.config import settings
-    from backend.llm_service import llm
+    from backend.llm_service import rules_llm
 except ModuleNotFoundError:
     from config import settings
-    from llm_service import llm
+    from llm_service import rules_llm
 
 
-def _invoke_llm(messages):
-    """Invoke the shared LLM (Gemini, falling back to Groq on quota errors)."""
-    # Gemini 3 and Groq's gpt-oss models both accept reasoning_effort.
+def _invoke_llm(messages, fallback_messages):
+    """Invoke Gemini, falling back to the Groq rules model if it is unavailable."""
     effort = settings.rag_reasoning_effort
-    return llm.invoke(messages, **({"reasoning_effort": effort} if effort else {}))
+    return rules_llm.invoke(
+        messages,
+        fallback_messages=fallback_messages,
+        fallback_kwargs={"reasoning_effort": "none"},
+        **({"reasoning_effort": effort} if effort else {}),
+    )
+
+
+def _build_messages(question: str, context: str, extra: str = ""):
+    prompt = f"""
+USER QUESTION:
+{question}
+{extra}
+RETRIEVED DOCUMENTS:
+{context}
+
+Answer the question using only these documents.
+"""
+    return [("system", SYSTEM_PROMPT), ("human", prompt)]
 
 
 def _extract_text(content) -> str:
@@ -127,31 +146,17 @@ def answer_question(
         results
     )
 
-    prompt = f"""
-USER QUESTION:
-{question}
-
-RETRIEVED DOCUMENTS:
-{context}
-
-Answer the question using only these documents.
-"""
-
     print("RAG → CALLING FINAL LLM")
 
     llm_start = time.perf_counter()
 
     response = _invoke_llm(
-        [
-            (
-                "system",
-                SYSTEM_PROMPT,
-            ),
-            (
-                "human",
-                prompt,
-            ),
-        ]
+        _build_messages(question, context),
+        fallback_messages=_build_messages(
+            question,
+            context,
+            time_check(question, [result["text"] for result in results]),
+        ),
     )
 
     print(
