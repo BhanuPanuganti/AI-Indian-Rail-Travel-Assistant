@@ -2,7 +2,7 @@
 
 54 examples · accuracy **1.000** · macro-F1 **1.000** · preference accuracy 1.000
 
-Latency p50 1.48s · p95 5.75s · LLM calls 54 · Groq fallbacks 0 · errors 0
+Latency p50 1.32s · p95 6.25s · LLM calls 54 · Groq fallbacks 0 · errors 0
 
 ## Per intent
 

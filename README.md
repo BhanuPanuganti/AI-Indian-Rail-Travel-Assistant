@@ -66,7 +66,7 @@ Offline evaluation lives in `eval/` and unit tests in `tests/`; neither runs in 
 ### Datasets
 
 - **`eval/datasets/rag_golden.jsonl`**: 45 hand-written questions over the six policy PDFs. Each answerable question is labelled with the document pages that contain the answer and the key facts a correct answer must state. 3 questions are deliberately unanswerable, to test refusals.
-- **`eval/datasets/rag_time_windows.jsonl`**: 8 refund questions with a specific number of hours ("10 hours before departure"), to check that the right refund bracket is chosen. Not part of the scores below.
+- **`eval/datasets/rag_time_windows.jsonl`**: 8 refund questions with a specific number of hours ("10 hours before departure"), to check that the right refund bracket is chosen. Not part of the scores below: 7 of 8 were marked correct, and the eighth (11 hours, 50%) matches the refund rules but the judge marked it wrong. See [`eval/results/answers_rag_time_windows.md`](eval/results/answers_rag_time_windows.md).
 - **`eval/datasets/intent_golden.jsonl`**: 54 labelled messages across all five intents, including multi-turn follow-ups ("which one is faster?", "show me its route", "how late is it?").
 
 ### Retrieval: which pipeline stage earns its place
@@ -90,7 +90,7 @@ The reranker adds the most: +9.5 points Hit@1 over hybrid retrieval. Scores are 
 
 | Accuracy | Macro-F1 | Preference accuracy | Latency p50 | Latency p95 |
 |---|---|---|---|---|
-| 1.000 | 1.000 | 1.000 | 1.48 s | 5.75 s |
+| 1.000 | 1.000 | 1.000 | 1.32 s | 6.25 s |
 
 All five intents (train search, train details, station search, railway rules, general chat) scored F1 1.000, including the multi-turn follow-ups. Full confusion matrix: [`eval/results/intent.md`](eval/results/intent.md).
 
@@ -101,19 +101,19 @@ All five intents (train search, train details, station search, railway rules, ge
 | Metric | Value | Meaning |
 |---|---|---|
 | Faithfulness | 1.000 | Claims supported by the retrieved passages |
-| Answer relevance | 0.983 | Answer addresses the question |
-| Key-fact recall | 0.878 | Labelled key facts stated in the answer |
-| Citation precision | 0.404 | Cited pages that are labelled answer pages |
+| Answer relevance | 1.000 | Answer addresses the question |
+| Key-fact recall | 0.908 | Labelled key facts stated in the answer |
+| Citation precision | 0.325 | Cited pages that are labelled answer pages |
 | Correct refusals | 1.000 | Unanswerable questions declined (3 of 3) |
-| False refusals | 0.024 | Answerable questions wrongly declined |
-| Latency p50 / p95 | 2.5 s / 30.6 s | Time per answer |
+| False refusals | 0.024 | Answerable questions wrongly declined (1 of 42) |
+| Latency p50 / p95 | 3.5 s / 8.6 s | Time per answer |
 
 Notes:
 
 - The judge is the same Gemini model as the generator, so treat these scores as indicative rather than absolute.
-- Citation precision is low by design: every answer lists every retrieved page as a source, not only the pages the answer used.
-- During this run Gemini returned 504 timeouts 5 times and Groq answered instead; those timeouts cause the p95 latency. 1 of the 45 questions failed outright and is excluded from the averages.
-- These scores were measured before rules answers used `RAG_REASONING_EFFORT` and 7 passages instead of 5.
+- Citation precision is low by design: every answer lists every retrieved page as a source, not only the pages the answer used. Going from 5 to 7 passages lowered it further.
+- All 45 questions completed, with no Groq fallbacks.
+- The wrongly declined question asks for the hours of internet booking. The documents contain the answer, but the passage that states it did not reach the LLM.
 - Answers missing a key fact are listed in [`eval/results/answers.md`](eval/results/answers.md).
 
 ### Tests

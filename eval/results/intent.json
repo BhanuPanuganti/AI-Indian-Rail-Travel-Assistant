@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-26T01:47:18.543381+00:00",
+  "generated_at": "2026-12-13T14:12:38.516106+00:00",
   "n_examples": 54,
   "report": {
     "accuracy": 1.0,
@@ -82,8 +82,8 @@
     ]
   },
   "preference_accuracy": 1.0,
-  "latency_p50_s": 1.4849144000036176,
-  "latency_p95_s": 5.747808400003123,
+  "latency_p50_s": 1.3175475999996706,
+  "latency_p95_s": 6.2454625999998825,
   "llm_stats": {
     "calls": 54,
     "fallbacks": 0,
@@ -98,7 +98,7 @@
       "predicted": "TRAIN_SEARCH",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.3543805999943288,
+      "latency_s": 2.509476999999606,
       "error": null
     },
     {
@@ -107,7 +107,7 @@
       "predicted": "TRAIN_SEARCH",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 2.164054599998053,
+      "latency_s": 3.7094523000014306,
       "error": null
     },
     {
@@ -116,7 +116,7 @@
       "predicted": "TRAIN_SEARCH",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 0.9536440999945626,
+      "latency_s": 1.2259660000017902,
       "error": null
     },
     {
@@ -125,7 +125,7 @@
       "predicted": "TRAIN_SEARCH",
       "gold_preference": "fastest",
       "predicted_preference": "fastest",
-      "latency_s": 1.1110410000110278,
+      "latency_s": 1.3983567000032053,
       "error": null
     },
     {
@@ -134,7 +134,7 @@
       "predicted": "TRAIN_SEARCH",
       "gold_preference": "earliest",
       "predicted_preference": "earliest",
-      "latency_s": 5.840789000008954,
+      "latency_s": 0.9578189999992901,
       "error": null
     },
     {
@@ -143,7 +143,7 @@
       "predicted": "TRAIN_SEARCH",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 5.749933600003715,
+      "latency_s": 7.62877429999935,
       "error": null
     },
     {
@@ -152,7 +152,7 @@
       "predicted": "TRAIN_SEARCH",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 4.098375599991414,
+      "latency_s": 3.146108100001584,
       "error": null
     },
     {
@@ -161,7 +161,7 @@
       "predicted": "TRAIN_SEARCH",
       "gold_preference": "shortest_distance",
       "predicted_preference": "shortest_distance",
-      "latency_s": 1.281201499994495,
+      "latency_s": 1.2332592999991903,
       "error": null
     },
     {
@@ -170,7 +170,7 @@
       "predicted": "TRAIN_SEARCH",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 0.9083080999989761,
+      "latency_s": 2.240795600002457,
       "error": null
     },
     {
@@ -179,7 +179,7 @@
       "predicted": "TRAIN_SEARCH",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 0.951307800001814,
+      "latency_s": 1.0801394000009168,
       "error": null
     },
     {
@@ -188,7 +188,7 @@
       "predicted": "TRAIN_SEARCH",
       "gold_preference": "fastest",
       "predicted_preference": "fastest",
-      "latency_s": 1.6800406999973347,
+      "latency_s": 1.3175475999996706,
       "error": null
     },
     {
@@ -197,7 +197,7 @@
       "predicted": "TRAIN_SEARCH",
       "gold_preference": null,
       "predicted_preference": "balanced",
-      "latency_s": 0.9456361000047764,
+      "latency_s": 1.1464835000006133,
       "error": null
     },
     {
@@ -206,7 +206,7 @@
       "predicted": "TRAIN_SEARCH",
       "gold_preference": "earliest",
       "predicted_preference": "earliest",
-      "latency_s": 1.8538603999913903,
+      "latency_s": 2.3346151999976428,
       "error": null
     },
     {
@@ -215,7 +215,7 @@
       "predicted": "TRAIN_DETAILS",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.1855915000051027,
+      "latency_s": 1.089679900000192,
       "error": null
     },
     {
@@ -224,7 +224,7 @@
       "predicted": "TRAIN_DETAILS",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 0.8237994999944931,
+      "latency_s": 1.0360417000010784,
       "error": null
     },
     {
@@ -233,7 +233,7 @@
       "predicted": "TRAIN_DETAILS",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.5662297999951988,
+      "latency_s": 1.1459147999994457,
       "error": null
     },
     {
@@ -242,7 +242,7 @@
       "predicted": "TRAIN_DETAILS",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.0118908000004012,
+      "latency_s": 1.6526639000003343,
       "error": null
     },
     {
@@ -251,7 +251,7 @@
       "predicted": "TRAIN_DETAILS",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 4.539118599990616,
+      "latency_s": 0.9719100999973307,
       "error": null
     },
     {
@@ -260,7 +260,7 @@
       "predicted": "TRAIN_DETAILS",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 3.101424999986193,
+      "latency_s": 1.198035900000832,
       "error": null
     },
     {
@@ -269,7 +269,7 @@
       "predicted": "TRAIN_DETAILS",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.0789703000045847,
+      "latency_s": 1.5209811000022455,
       "error": null
     },
     {
@@ -278,7 +278,7 @@
       "predicted": "TRAIN_DETAILS",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 3.210055599993211,
+      "latency_s": 6.2454625999998825,
       "error": null
     },
     {
@@ -287,7 +287,7 @@
       "predicted": "STATION_SEARCH",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 2.7272396000043955,
+      "latency_s": 4.933096099997783,
       "error": null
     },
     {
@@ -296,7 +296,7 @@
       "predicted": "STATION_SEARCH",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 6.771798999994644,
+      "latency_s": 0.9141184000000067,
       "error": null
     },
     {
@@ -305,7 +305,7 @@
       "predicted": "STATION_SEARCH",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.212597999998252,
+      "latency_s": 1.1964193999992858,
       "error": null
     },
     {
@@ -314,7 +314,7 @@
       "predicted": "STATION_SEARCH",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 3.443459799993434,
+      "latency_s": 2.2090031000007,
       "error": null
     },
     {
@@ -323,7 +323,7 @@
       "predicted": "STATION_SEARCH",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 2.485182700009318,
+      "latency_s": 3.2864168000014615,
       "error": null
     },
     {
@@ -332,7 +332,7 @@
       "predicted": "STATION_SEARCH",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 3.598540899998625,
+      "latency_s": 2.0175796000003174,
       "error": null
     },
     {
@@ -341,7 +341,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 4.74163970000518,
+      "latency_s": 0.9173622999987856,
       "error": null
     },
     {
@@ -350,7 +350,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 0.9985278000094695,
+      "latency_s": 1.8640854000004765,
       "error": null
     },
     {
@@ -359,7 +359,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 5.530189600001904,
+      "latency_s": 1.1181236000011268,
       "error": null
     },
     {
@@ -368,7 +368,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 3.4976716000091983,
+      "latency_s": 0.8518060999995214,
       "error": null
     },
     {
@@ -377,7 +377,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 2.175136999998358,
+      "latency_s": 0.9039784999986296,
       "error": null
     },
     {
@@ -386,7 +386,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 0.8296096999984002,
+      "latency_s": 1.161825899998803,
       "error": null
     },
     {
@@ -395,7 +395,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 0.9403578999917954,
+      "latency_s": 9.138525800000934,
       "error": null
     },
     {
@@ -404,7 +404,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.090850099993986,
+      "latency_s": 2.0678084999999555,
       "error": null
     },
     {
@@ -413,7 +413,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 2.4593425000057323,
+      "latency_s": 1.4730182999992394,
       "error": null
     },
     {
@@ -422,7 +422,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.9598186999937752,
+      "latency_s": 1.1371044000006805,
       "error": null
     },
     {
@@ -431,7 +431,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 0.7415251999918837,
+      "latency_s": 1.5972768999999971,
       "error": null
     },
     {
@@ -440,7 +440,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.0201684999919962,
+      "latency_s": 0.8673275000001013,
       "error": null
     },
     {
@@ -449,7 +449,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 0.9516892999963602,
+      "latency_s": 0.7372408000010182,
       "error": null
     },
     {
@@ -458,7 +458,7 @@
       "predicted": "RAILWAY_RULES",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.42460719999508,
+      "latency_s": 8.761650199998257,
       "error": null
     },
     {
@@ -467,7 +467,7 @@
       "predicted": "GENERAL_CHAT",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.4849144000036176,
+      "latency_s": 1.0065045999981521,
       "error": null
     },
     {
@@ -476,7 +476,7 @@
       "predicted": "GENERAL_CHAT",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 0.9808048999984749,
+      "latency_s": 4.3815295999993396,
       "error": null
     },
     {
@@ -485,7 +485,7 @@
       "predicted": "GENERAL_CHAT",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 0.8288900000043213,
+      "latency_s": 3.2683028999999806,
       "error": null
     },
     {
@@ -494,7 +494,7 @@
       "predicted": "GENERAL_CHAT",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 0.9564520999992965,
+      "latency_s": 0.9242140999995172,
       "error": null
     },
     {
@@ -503,7 +503,7 @@
       "predicted": "GENERAL_CHAT",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.2288670999987517,
+      "latency_s": 4.677442399999563,
       "error": null
     },
     {
@@ -512,7 +512,7 @@
       "predicted": "GENERAL_CHAT",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.0415830999991158,
+      "latency_s": 0.6353651999997965,
       "error": null
     },
     {
@@ -521,7 +521,7 @@
       "predicted": "GENERAL_CHAT",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.856646100000944,
+      "latency_s": 0.6362809999991441,
       "error": null
     },
     {
@@ -530,7 +530,7 @@
       "predicted": "GENERAL_CHAT",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 2.149451000004774,
+      "latency_s": 1.7828100000006089,
       "error": null
     },
     {
@@ -539,7 +539,7 @@
       "predicted": "GENERAL_CHAT",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.2907266000111122,
+      "latency_s": 1.441005499997118,
       "error": null
     },
     {
@@ -548,7 +548,7 @@
       "predicted": "TRAIN_DETAILS",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 5.747808400003123,
+      "latency_s": 1.0627104999985022,
       "error": null
     },
     {
@@ -557,7 +557,7 @@
       "predicted": "TRAIN_DETAILS",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 2.044826199999079,
+      "latency_s": 2.6465447999980825,
       "error": null
     },
     {
@@ -566,7 +566,7 @@
       "predicted": "TRAIN_DETAILS",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 5.183109699995839,
+      "latency_s": 2.5304826000028697,
       "error": null
     },
     {
@@ -575,7 +575,7 @@
       "predicted": "TRAIN_DETAILS",
       "gold_preference": null,
       "predicted_preference": null,
-      "latency_s": 1.5578634999983478,
+      "latency_s": 1.131137000000308,
       "error": null
     }
   ]

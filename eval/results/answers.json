@@ -1,35 +1,74 @@
 {
-  "generated_at": "2026-11-26T02:00:16.322977+00:00",
+  "generated_at": "2026-12-13T14:04:05.954304+00:00",
   "summary": {
     "n_questions": 45,
-    "n_errors": 1,
+    "n_errors": 0,
     "faithfulness": 1.0,
-    "answer_relevance": 0.9829268292682927,
-    "key_fact_recall": 0.8780487804878049,
-    "citation_precision": 0.4044715447154471,
+    "answer_relevance": 1.0,
+    "key_fact_recall": 0.9080459770114943,
+    "citation_precision": 0.3247165532879818,
     "correct_refusal_rate": 1.0,
-    "false_refusal_rate": 0.024390243902439025,
-    "latency_p50_s": 2.4814983000105713,
-    "latency_p95_s": 30.60380179999629,
+    "false_refusal_rate": 0.023809523809523808,
+    "latency_p50_s": 3.47072979999939,
+    "latency_p95_s": 8.601292400002421,
     "llm_calls": 90,
-    "llm_fallbacks": 5,
+    "llm_fallbacks": 0,
     "llm_errors": 0,
-    "input_tokens": 53444,
-    "output_tokens": 3480
+    "input_tokens": 75681,
+    "output_tokens": 20845
   },
   "rows": [
     {
       "id": "eticket_id_proofs",
       "question": "Which photo ID cards are accepted when travelling on an e-ticket?",
       "answerable": true,
-      "error": "Error code: 400 - {'error': {'message': 'Tool choice is required, but model did not call a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '[true, true, true, true, false]'}}"
+      "error": null,
+      "answer": "When travelling on an e-ticket, one of the passengers in the PNR must present one of the following original photo identity cards:\n\n1. Passport.\n2. Voter photo identity card issued by the Election Commission of India.\n3. Driving Licence issued by RTO.\n4. PAN Card issued by the Income Tax Department.\n5. Photo identity card having a serial number issued by the Central or State Government.\n6. Student Identity Card with a photograph issued by a recognized school or college.\n7. Nationalized Bank Passbook with a photograph.\n8. Credit Cards issued by banks with a laminated photograph.\n9. Printed Unique Identification card \"Aadhaar\" or downloaded Aadhaar (e-Aadhaar).\n10. m-Aadhaar, when shown through the m-Aadhaar mobile app on the passenger's mobile after entering the password.\n11. Photo identity cards having a serial number issued by Public Sector Undertakings of State or Central Government, District Administrations, Municipal bodies, and Panchayat Administrations.\n12. Aadhaar or Driving Licence shown from the \"Issued Document\" section by logging into the passenger's DigiLocker account.\n\nPlease note that documents uploaded by the user in an \"Uploaded Document\" section are not considered valid proof of identity. Failure to produce one of these original identity cards will result in the passenger being treated as travelling without a ticket.",
+      "sources": [
+        {
+          "source": "irctc_eticket_faq.pdf",
+          "page": 2,
+          "score": 6.597770690917969
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 6,
+          "score": 5.6769914627075195
+        },
+        {
+          "source": "irctc_eticket_faq.pdf",
+          "page": 1,
+          "score": 3.7847485542297363
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 8,
+          "score": 3.3243727684020996
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 2,
+          "score": 3.0805888175964355
+        }
+      ],
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0,
+      "key_facts_covered": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "is_refusal": false,
+      "citation_precision": 0.6
     },
     {
       "id": "eticket_digilocker",
       "question": "Can I show my Aadhaar from DigiLocker as ID proof?",
       "answerable": true,
       "error": null,
-      "answer": "Yes, you can use your Aadhaar from DigiLocker as valid proof of identity, provided it is from the \"Issued Document\" section by logging into your DigiLocker account. Documents uploaded by the user in the \"Uploaded Document\" section will not be considered a valid proof of identity.",
+      "answer": "Yes, you can show your Aadhaar from DigiLocker as valid proof of identity, provided it is accessed from the \"Issued Document\" section by logging into your DigiLocker account.\n\nPlease note that documents uploaded by the user in the \"Uploaded Document\" section are not considered valid proof of identity.",
       "sources": [
         {
           "source": "irctc_terms_conditions.pdf",
@@ -45,6 +84,11 @@
           "source": "irctc_terms_conditions.pdf",
           "page": 6,
           "score": 5.447705268859863
+        },
+        {
+          "source": "irctc_eticket_faq.pdf",
+          "page": 2,
+          "score": -4.79697322845459
         }
       ],
       "faithfulness": 1.0,
@@ -54,14 +98,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 1.0
+      "citation_precision": 0.75
     },
     {
       "id": "eticket_cancel_how",
       "question": "How do I cancel an e-ticket and where does the refund go?",
       "answerable": true,
       "error": null,
-      "answer": "To cancel an e-ticket, you can log on to \"www.irctc.co.in,\" go to \"My Account,\" then \"My Transactions,\" and select \"Booked Ticket History.\" From there, select the ticket to be cancelled and initiate the process by selecting the specific passengers. You can perform this cancellation online until the time of chart preparation.\n\nIf you encounter problems cancelling online, you should apply for cancellation by sending your e-ticket details via email to \"etickets@irctc.co.in.\"\n\nRegarding the refund, it will be credited back to the account used for the original booking. In cases of partial cancellation, you must ensure that the modified Electronic Reservation Slip (ERS) is printed separately. All cancellations and refunds are processed according to extant Railway Rules.",
+      "answer": "To cancel an e-ticket, follow these steps:\n\n1. Log on to www.irctc.co.in.\n2. Navigate to \"My Account,\" then \"My Transactions,\" and select the \"Booked Ticket History\" or \"Booked Tickets\" link.\n3. Select the ticket you wish to cancel and initiate the cancellation by selecting the specific passengers to be cancelled.\n\nYou can perform this cancellation online until the time of chart preparation for the train. If you encounter any problems cancelling an e-ticket online, you should send an email with the e-ticket details to etickets@irctc.co.in, and IRCTC will process the case with the Railways for the due refund.\n\nRegarding the refund, the amount is credited back to the account that was used for booking the ticket.",
       "sources": [
         {
           "source": "irctc_eticket_faq.pdf",
@@ -82,6 +126,11 @@
           "source": "irctc_cancellation_refund_rules.pdf",
           "page": 1,
           "score": 4.988912105560303
+        },
+        {
+          "source": "irctc_eticket_faq.pdf",
+          "page": 1,
+          "score": 3.5218870639801025
         }
       ],
       "faithfulness": 1.0,
@@ -91,14 +140,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.5
+      "citation_precision": 0.4
     },
     {
       "id": "eticket_partial_cancel",
       "question": "Is partial cancellation possible on an e-ticket?",
       "answerable": true,
       "error": null,
-      "answer": "Yes, partial cancellation is possible for an e-ticket. \n\nTo perform a partial cancellation, you must log on to www.irctc.co.in, go to \"My Account,\" then \"My Transactions,\" and select the \"Booked Ticket History\" link. From there, you can select the ticket and initiate the cancellation by choosing the specific passengers to be cancelled. \n\nIf there is a partial cancellation, you must ensure that the modified Electronic Reservation Slip (ERS) is printed separately. All cancellations and refunds are processed according to extant Railway Rules.",
+      "answer": "Yes, partial cancellation is possible for an e-ticket.\n\nTo perform a partial cancellation, you must log on to www.irctc.co.in, go to the \"My Account\" section, select \"My Transactions\" and then \"Booked Ticket History.\" From there, select the relevant ticket and initiate the cancellation by choosing the specific passengers you wish to cancel.\n\nAfter performing a partial cancellation, you must ensure that the modified Electronic Reservation Slip (ERS) is printed separately. All cancellations and refunds are processed according to the extant Railway Rules.",
       "sources": [
         {
           "source": "irctc_terms_conditions.pdf",
@@ -119,6 +168,11 @@
           "source": "irctc_cancellation_refund_rules.pdf",
           "page": 2,
           "score": 3.259312152862549
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 5,
+          "score": 3.1020233631134033
         }
       ],
       "faithfulness": 1.0,
@@ -128,14 +182,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.25
+      "citation_precision": 0.2
     },
     {
       "id": "eticket_student_concession",
       "question": "Can I get a student concession when booking an e-ticket online?",
       "answerable": true,
       "error": null,
-      "answer": "No, the student concession facility is not available for e-tickets.",
+      "answer": "No, you cannot get a student concession when booking an e-ticket online. According to the provided documents, the student concession facility is not available for e-tickets. Generally, all concessions must be availed across the counters at station reservation or booking offices, with the exception of Divyaang passengers who hold a valid Railway Divyangjan ID card.",
       "sources": [
         {
           "source": "irctc_eticket_faq.pdf",
@@ -156,13 +210,23 @@
           "source": "irctc_terms_conditions.pdf",
           "page": 6,
           "score": 0.9309055209159851
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 5,
+          "score": -0.49928563833236694
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 1,
+          "score": -0.7627853155136108
         }
       ],
       "faithfulness": 1.0,
-      "answer_relevance": 0.5,
+      "answer_relevance": 1.0,
       "key_facts_covered": [
         true,
-        false
+        true
       ],
       "is_refusal": false,
       "citation_precision": 0.5
@@ -208,7 +272,7 @@
       "question": "Which quotas can I book against on the IRCTC website?",
       "answerable": true,
       "error": null,
-      "answer": "You can book tickets on the IRCTC website against the following quotas:\n\n- General (GN)  \n- Senior Citizen (SS)  \n- Ladies (LD)  \n- Tatkal (TQ)\n\n(When booking Tatkal, you cannot select the Ladies or General quota simultaneously.)",
+      "answer": "On the IRCTC website, booking can be done against the following quotas: General (GN), Senior Citizen (SS), Ladies (LD), and Tatkal (TQ).\n\nPlease note the following conditions regarding these quotas:\n1. Ladies and General quotas cannot be opted for along with the Tatkal quota.\n2. Tatkal Quota berths/seats are earmarked in important trains in various classes, excluding First Class Air-conditioned (1A) and Executive class.\n3. Ladies Quota is generally earmarked in Sleeper class (SL) and Second Sitting (2S).\n4. Additionally, Divyaang passengers holding a Photo Identity card issued by the Railways can avail of their specific concession when booking e-tickets.",
       "sources": [
         {
           "source": "irctc_terms_conditions.pdf",
@@ -229,6 +293,16 @@
           "source": "irctc_terms_conditions.pdf",
           "page": 7,
           "score": -1.163447380065918
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 4,
+          "score": -2.155273675918579
+        },
+        {
+          "source": "irctc_eticket_faq.pdf",
+          "page": 2,
+          "score": -2.9134151935577393
         }
       ],
       "faithfulness": 1.0,
@@ -240,14 +314,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.25
+      "citation_precision": 0.16666666666666666
     },
     {
       "id": "booking_hours",
       "question": "During what hours is internet ticket booking allowed?",
       "answerable": true,
       "error": null,
-      "answer": "The provided documents do not state specific hours during which internet ticket booking is allowed.",
+      "answer": "The available documents do not provide information regarding the specific hours during which internet ticket booking is allowed.",
       "sources": [
         {
           "source": "irctc_terms_conditions.pdf",
@@ -268,6 +342,16 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 17,
           "score": -0.002338849939405918
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 4,
+          "score": -0.36433839797973633
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 11,
+          "score": -0.9800636768341064
         }
       ],
       "faithfulness": 1.0,
@@ -277,14 +361,14 @@
         false
       ],
       "is_refusal": true,
-      "citation_precision": 0.25
+      "citation_precision": 0.16666666666666666
     },
     {
       "id": "advance_reservation_period",
       "question": "How many days in advance can I book a train ticket and when does opening-day booking start?",
       "answerable": true,
       "error": null,
-      "answer": "You can book a train ticket up to 120 days in advance (excluding the date of the journey). Opening-day booking for these tickets becomes available at 8:00 AM. Please note that for some intercity day trains, the Advance Reservation Period (ARP) is less than 60 days.\n\nFor Tatkal booking, you can book one day in advance (excluding the date of the journey from the originating station). The opening time for Tatkal booking is 10:00 AM for AC classes (2A/3A/CC/EC/3E) and 11:00 AM for non-AC classes (SL/FC/2S).",
+      "answer": "For standard train ticket bookings, the Advance Reservation Period is 120 days in advance, excluding the date of the journey. Opening-day booking for these tickets begins after 8:00 AM. Please note that for some intercity day trains, the Advance Reservation Period is less than 60 days.\n\nFor Tatkal bookings, the opening day is one day in advance of the train's departure from the originating station. Tatkal booking commences at 10:00 AM for AC classes (2A/3A/CC/EC/3E) and at 11:00 AM for Non-AC classes (SL/FC/2S).",
       "sources": [
         {
           "source": "irctc_terms_conditions.pdf",
@@ -305,6 +389,16 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 17,
           "score": -1.0270824432373047
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 8,
+          "score": -1.5469053983688354
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 11,
+          "score": -1.8173600435256958
         }
       ],
       "faithfulness": 1.0,
@@ -314,14 +408,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.25
+      "citation_precision": 0.16666666666666666
     },
     {
       "id": "eticket_cancel_counter",
       "question": "Can I cancel my e-ticket at a railway reservation counter?",
       "answerable": true,
       "error": null,
-      "answer": "No, you cannot cancel an e-ticket at a railway reservation counter. According to the provided documents, e-tickets can be cancelled only through the IRCTC eTicketing website (www.irctc.co.in) until the time of chart preparation for the train. Cancellation is not allowed at face-to-face railway counters.",
+      "answer": "No, you cannot cancel your e-ticket at a railway reservation counter. E-tickets can only be cancelled online through the IRCTC website or the Internet until the time of chart preparation for the train.",
       "sources": [
         {
           "source": "irctc_eticket_faq.pdf",
@@ -337,6 +431,16 @@
           "source": "irctc_terms_conditions.pdf",
           "page": 6,
           "score": 6.097461700439453
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 9,
+          "score": 4.149294376373291
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 5,
+          "score": 3.3050875663757324
         }
       ],
       "faithfulness": 1.0,
@@ -346,14 +450,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.3333333333333333
+      "citation_precision": 0.2
     },
     {
       "id": "cancel_problem_email",
       "question": "What should I do if I cannot cancel my e-ticket online?",
       "answerable": true,
       "error": null,
-      "answer": "If you face a problem while attempting to cancel an e-ticket online, you should apply for cancellation by sending the e-ticket details via email to etickets@irctc.co.in. \n\nIRCTC will then process the case with the Railways to seek the due refund. Please note that the time taken and the final refund amount granted are dependent on the merit of each individual case as decided by the Railways.",
+      "answer": "If you face any problem while cancelling an e-ticket online, you should apply for cancellation by sending your e-ticket details via email to (etickets@irctc.co.in).\n\nIRCTC will then process the request with the Railways on your behalf. The amount of the refund and the time taken to process it depend on the merit of each individual case, as determined by the Railways.",
       "sources": [
         {
           "source": "irctc_terms_conditions.pdf",
@@ -379,6 +483,11 @@
           "source": "irctc_terms_conditions.pdf",
           "page": 2,
           "score": 4.142787933349609
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 2,
+          "score": 3.7630178928375244
         }
       ],
       "faithfulness": 1.0,
@@ -387,14 +496,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.2
+      "citation_precision": 0.16666666666666666
     },
     {
       "id": "tatkal_opening_time",
       "question": "What time does Tatkal booking open for AC and non-AC classes?",
       "answerable": true,
       "error": null,
-      "answer": "Tatkal E-ticket booking opens one day in advance (excluding the date of the journey) from the train's originating station. The opening times are as follows:\n\n*   AC classes (2A/3A/CC/EC/3E): Booking commences at 10:00 AM.\n*   Non-AC classes (SL/FC/2S): Booking commences at 11:00 AM.",
+      "answer": "Tatkal booking opens one day in advance (excluding the date of journey) from the train originating station. The specific timings are as follows:\n\n- AC classes (2A/3A/CC/EC/3E): Booking commences at 10:00 hrs.\n- Non-AC classes (SL/FC/2S): Booking commences at 11:00 hrs.",
       "sources": [
         {
           "source": "irctc_tatkal_faq.pdf",
@@ -415,6 +524,11 @@
           "source": "irctc_terms_conditions.pdf",
           "page": 1,
           "score": 1.8785184621810913
+        },
+        {
+          "source": "irctc_tatkal_faq.pdf",
+          "page": 1,
+          "score": -0.3124440610408783
         }
       ],
       "faithfulness": 1.0,
@@ -425,14 +539,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.75
+      "citation_precision": 0.6
     },
     {
       "id": "tatkal_classes",
       "question": "In which classes is Tatkal booking not allowed?",
       "answerable": true,
       "error": null,
-      "answer": "Based on the provided documents, Tatkal booking is not allowed in the following classes:\n\n* First Class Air-conditioned (1A)\n* Executive class",
+      "answer": "Tatkal booking is not allowed in First Class Air-conditioned (1A) and Executive class.",
       "sources": [
         {
           "source": "irctc_terms_conditions.pdf",
@@ -448,6 +562,16 @@
           "source": "irctc_tatkal_faq.pdf",
           "page": 2,
           "score": 5.189435005187988
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 7,
+          "score": 4.340847492218018
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 12,
+          "score": 3.900806427001953
         }
       ],
       "faithfulness": 1.0,
@@ -457,14 +581,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.6666666666666666
+      "citation_precision": 0.6
     },
     {
       "id": "tatkal_charges",
       "question": "How are Tatkal charges calculated?",
       "answerable": true,
       "error": null,
-      "answer": "Tatkal charges are calculated as a percentage of the basic fare in addition to the normal ticket price. The rates are as follows:\n\n- Second class: 10% of the basic fare.\n- All other classes: 30% of the basic fare.\n\nThese charges are subject to the following minimum and maximum limits (in Rs.) per passenger:\n\nClass of Travel | Minimum Charges | Maximum Charges\n--- | --- | ---\nSecond (sitting) | 10 | 15\nSleeper | 100 | 200\nAC Chair Car | 125 | 225\nAC 3 Tier | 300 | 400\nAC 2 Tier | 400 | 500\nExecutive | 400 | 500",
+      "answer": "Tatkal charges are calculated as a percentage of the basic fare per passenger, in addition to the normal ticket price. The rates are as follows:\n\n- Second (sitting) class: 10 percent of the basic fare.\n- All other classes: 30 percent of the basic fare.\n\nThese charges are subject to the following minimum and maximum limits per passenger:\n\n- Second (sitting): Minimum 10 Rs, Maximum 15 Rs\n- Sleeper: Minimum 100 Rs, Maximum 200 Rs\n- AC Chair Car: Minimum 125 Rs, Maximum 225 Rs\n- AC 3 Tier: Minimum 300 Rs, Maximum 400 Rs\n- AC 2 Tier: Minimum 400 Rs, Maximum 500 Rs\n- Executive: Minimum 400 Rs, Maximum 500 Rs",
       "sources": [
         {
           "source": "irctc_tatkal_faq.pdf",
@@ -485,6 +609,16 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 18,
           "score": 1.381739854812622
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 12,
+          "score": 0.30462485551834106
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 1,
+          "score": 0.21957235038280487
         }
       ],
       "faithfulness": 1.0,
@@ -495,7 +629,7 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.5
+      "citation_precision": 0.3333333333333333
     },
     {
       "id": "tatkal_sleeper_max",
@@ -528,6 +662,16 @@
           "source": "indian_railways_luggage_rules.pdf",
           "page": 1,
           "score": 0.6853450536727905
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 1,
+          "score": -0.036549150943756104
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 15,
+          "score": -1.486885666847229
         }
       ],
       "faithfulness": 1.0,
@@ -537,14 +681,14 @@
         false
       ],
       "is_refusal": false,
-      "citation_precision": 0.2
+      "citation_precision": 0.14285714285714285
     },
     {
       "id": "tatkal_refund",
       "question": "Will I get a refund if I cancel a confirmed Tatkal ticket?",
       "answerable": true,
       "error": null,
-      "answer": "No, refund will not be granted on the cancellation of confirmed Tatkal tickets.",
+      "answer": "No, you will not get a refund if you cancel a confirmed Tatkal ticket. According to the provided IRCTC terms and conditions and the Tatkal FAQ, no refund is granted upon the cancellation of confirmed Tatkal tickets.",
       "sources": [
         {
           "source": "irctc_tatkal_faq.pdf",
@@ -570,6 +714,16 @@
           "source": "irctc_eticket_faq.pdf",
           "page": 2,
           "score": 2.8477118015289307
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 1,
+          "score": 2.078137159347534
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 6,
+          "score": 1.7572021484375
         }
       ],
       "faithfulness": 1.0,
@@ -579,14 +733,14 @@
         false
       ],
       "is_refusal": false,
-      "citation_precision": 0.4
+      "citation_precision": 0.2857142857142857
     },
     {
       "id": "tatkal_concession",
       "question": "Are any concessions available on Tatkal tickets?",
       "answerable": true,
       "error": null,
-      "answer": "No, there are no concessions allowed in Tatkal booking.",
+      "answer": "No, no concessions are allowed in Tatkal booking.",
       "sources": [
         {
           "source": "irctc_tatkal_faq.pdf",
@@ -622,7 +776,7 @@
       "question": "Can I choose ladies quota together with Tatkal quota?",
       "answerable": true,
       "error": null,
-      "answer": "No, you cannot choose the ladies quota along with the Tatkal quota. According to the provided documents, ladies and general quotas cannot be opted for in conjunction with the Tatkal quota.",
+      "answer": "No, you cannot choose the ladies quota together with the Tatkal quota. According to the provided IRCTC Tatkal FAQ documents, ladies and general quotas cannot be opted for along with the Tatkal quota.",
       "sources": [
         {
           "source": "irctc_tatkal_faq.pdf",
@@ -638,6 +792,16 @@
           "source": "irctc_terms_conditions.pdf",
           "page": 5,
           "score": 2.650275707244873
+        },
+        {
+          "source": "irctc_tatkal_faq.pdf",
+          "page": 2,
+          "score": -0.984577476978302
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 7,
+          "score": -1.2390415668487549
         }
       ],
       "faithfulness": 1.0,
@@ -646,14 +810,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.3333333333333333
+      "citation_precision": 0.2
     },
     {
       "id": "tatkal_max_passengers",
       "question": "How many passengers can be booked on one Tatkal e-ticket PNR?",
       "answerable": true,
       "error": null,
-      "answer": "A maximum of four passengers can be booked on one Tatkal e-ticket PNR.",
+      "answer": "A maximum of four passengers per PNR can be booked on one Tatkal e-ticket.",
       "sources": [
         {
           "source": "irctc_terms_conditions.pdf",
@@ -669,6 +833,11 @@
           "source": "irctc_tatkal_faq.pdf",
           "page": 2,
           "score": 3.3517723083496094
+        },
+        {
+          "source": "irctc_tatkal_faq.pdf",
+          "page": 1,
+          "score": 0.2395070493221283
         }
       ],
       "faithfulness": 1.0,
@@ -677,14 +846,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.3333333333333333
+      "citation_precision": 0.25
     },
     {
       "id": "cancel_more_48h",
       "question": "What is the cancellation charge if I cancel a confirmed ticket more than 48 hours before departure?",
       "answerable": true,
       "error": null,
-      "answer": "If a confirmed ticket is cancelled online more than 48 hours before the scheduled departure of the train, a minimum per passenger cancellation charge at a flat rate is deducted as follows:\n\n- Executive Class (EC): ₹240/- + GST\n- AC Chair Car (CC): ₹180/- + GST",
+      "answer": "If a confirmed ticket is cancelled online more than 48 hours before the scheduled departure of the train, the following flat per-passenger cancellation charges apply:\n\nExecutive Class (EC): ₹240/- + GST\nAC Chair Car (CC): ₹180/- + GST",
       "sources": [
         {
           "source": "irctc_cancellation_refund_rules.pdf",
@@ -722,7 +891,7 @@
       "question": "How much is deducted if I cancel a confirmed ticket between 12 and 4 hours before departure?",
       "answerable": true,
       "error": null,
-      "answer": "For a confirmed ticket cancelled online between 12 and 4 hours before the scheduled departure of the train, the cancellation charge is 50% of the fare, subject to the minimum cancellation charge referred to in clause 1(a) of the IRCTC cancellation rules, plus applicable GST for all AC classes.",
+      "answer": "For a confirmed ticket cancelled online within the range of 12 hours to 4 hours before the scheduled departure of the train, the cancellation charge is 50 percent of the fare. This is subject to a minimum cancellation charge plus applicable GST for all AC classes. \n\nThe minimum cancellation charges referred to are as follows:\n- Executive Class (EC): 240 Rupees + GST\n- AC Chair Car (CC): 180 Rupees + GST",
       "sources": [
         {
           "source": "irctc_cancellation_refund_rules.pdf",
@@ -738,6 +907,11 @@
           "source": "indian_railways_luggage_rules.pdf",
           "page": 2,
           "score": 3.586731433868408
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 16,
+          "score": 3.0449445247650146
         }
       ],
       "faithfulness": 1.0,
@@ -747,14 +921,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.3333333333333333
+      "citation_precision": 0.25
     },
     {
       "id": "cancel_48_to_12h",
       "question": "What percentage is deducted when a confirmed ticket is cancelled between 48 and 12 hours before departure?",
       "answerable": true,
       "error": null,
-      "answer": "For a confirmed ticket cancelled online between forty-eight (48) hours and up to twelve (12) hours before the scheduled departure of the train, the cancellation charge is 25% (twenty-five percent) of the fare, subject to the minimum cancellation charge plus applicable GST for all AC classes.",
+      "answer": "For a confirmed ticket cancelled online between 48 and 12 hours before the scheduled departure of the train, the cancellation charge is 25 percent of the fare. This amount is subject to the minimum cancellation charge (referred to in clause 1(a) of the provided document) plus applicable GST for all AC classes.",
       "sources": [
         {
           "source": "irctc_cancellation_refund_rules.pdf",
@@ -770,6 +944,11 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 15,
           "score": 3.4835727214813232
+        },
+        {
+          "source": "indian_railways_luggage_rules.pdf",
+          "page": 2,
+          "score": 2.6512176990509033
         }
       ],
       "faithfulness": 1.0,
@@ -779,14 +958,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.3333333333333333
+      "citation_precision": 0.25
     },
     {
       "id": "waitlist_cancel_charge",
       "question": "What is the cancellation fee for a waitlisted ticket?",
       "answerable": true,
       "error": null,
-      "answer": "The cancellation fees for waitlisted tickets are as follows:\n\n1. Online Cancellation: If an online waitlisted ticket is cancelled up to four hours before the scheduled departure of the train, a cancellation charge of ₹ 20/- plus GST per passenger is deducted.\n\n2. Automatic Cancellation: If all passengers on a ticket remain on the waiting list after the first charting, the ticket is cancelled automatically by the system, and a full refund is provided without any cancellation charges.\n\n3. Submission at Stations (Clerkage): If an unused waitlisted ticket is presented for cancellation at a station after the train's actual departure, no cancellation charge is payable, except for the deduction of clerkage. This applies within the following time limits based on distance:\n- Up to three hours for destinations up to 200 kilometers.\n- Up to six hours for destinations between 200 and 500 kilometers.\n- Up to twelve hours for destinations over 500 kilometers.\n(For night trains leaving between 21.00 and 06.00 hours, the refund is admissible within the time limits above or within the first four hours after the reservation office opens, whichever is later.)",
+      "answer": "The cancellation fee for a waitlisted ticket depends on the method and timing of the cancellation:\n\n1. Online Cancellation: If the ticket is cancelled online up to four hours before the scheduled departure of the train, a cancellation charge of ₹ 20/- plus GST per passenger is applied.\n\n2. Automatic Cancellation: If all passengers on a ticket remain on the waiting list after the first charting, the system cancels the ticket automatically. In this case, a full refund is provided with no cancellation charges deducted.\n\n3. Cancellation After Actual Departure: If an unused waitlisted ticket is presented for cancellation after the train has departed, no cancellation charge is levied (though clerkage will be deducted), provided the ticket is presented within the following time limits based on the distance to the destination station:\n- For a destination station up to 200 kilometres: Up to three hours after the actual departure of the train.\n- For a destination station between 200 and 500 kilometres: Up to six hours after the actual departure of the train.\n- For a destination station over 500 kilometres: Up to twelve hours after the actual departure of the train.\n\nFor waitlisted Tatkal tickets, cancellation charges are deducted according to these existing railway rules.",
       "sources": [
         {
           "source": "irctc_cancellation_refund_rules.pdf",
@@ -802,6 +981,16 @@
           "source": "irctc_cancellation_refund_rules.pdf",
           "page": 2,
           "score": 3.992035150527954
+        },
+        {
+          "source": "irctc_tatkal_faq.pdf",
+          "page": 2,
+          "score": 1.0359523296356201
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 15,
+          "score": 0.84901362657547
         }
       ],
       "faithfulness": 1.0,
@@ -811,14 +1000,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.3333333333333333
+      "citation_precision": 0.2
     },
     {
       "id": "waitlist_after_chart",
       "question": "My ticket is still waitlisted after the chart is prepared. Do I need to cancel it?",
       "answerable": true,
       "error": null,
-      "answer": "If all passengers on an e-ticket remain on the waiting list after the reservation chart is prepared, you do not need to cancel the ticket. The system will automatically cancel such tickets, and the full fare will be credited back to the account used for the booking without any deduction of cancellation charges.",
+      "answer": "No, you do not need to cancel your ticket. If all passengers on a ticket remain on the waiting list after the preparation of the reservation chart, the ticket will be cancelled automatically by the system. The full fare will be credited back to the account used for the booking, and no cancellation charges will be deducted.",
       "sources": [
         {
           "source": "irctc_cancellation_refund_rules.pdf",
@@ -839,6 +1028,11 @@
           "source": "irctc_terms_conditions.pdf",
           "page": 6,
           "score": 1.9970324039459229
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 5,
+          "score": 0.012942114844918251
         }
       ],
       "faithfulness": 1.0,
@@ -849,14 +1043,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.5
+      "citation_precision": 0.4
     },
     {
       "id": "train_late_3h",
       "question": "The train is running more than three hours late and I don't want to travel. Can I get a full refund?",
       "answerable": true,
       "error": null,
-      "answer": "Yes, you can receive a full refund if the train is running more than three hours late and you do not travel, provided you meet the following conditions:\n\n1. The train must be running late by more than three hours at your boarding station.\n2. You must file a TDR (Ticket Deposit Receipt) online before the actual departure of the train from your boarding station.\n3. All passengers booked on the PNR must not have traveled.\n\nPlease note that if the ticket is cancelled or the refund request is filed online after the actual departure of the train, no refund will be admissible.",
+      "answer": "Yes, you can receive a full refund if your train is running more than three hours late, provided you do not undertake the journey. To obtain a full refund, you must meet the following conditions:\n\n1. The train must be running more than three hours late at your passenger boarding station.\n2. All passengers booked on the PNR must not have travelled.\n3. You must file a TDR online before the actual departure of the train from your boarding station.\n\nPlease note that if the ticket is cancelled, or if the request for a refund is filed after the actual departure of the train, no refund will be admissible.",
       "sources": [
         {
           "source": "irctc_cancellation_refund_rules.pdf",
@@ -877,6 +1071,11 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 19,
           "score": 1.9782131910324097
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 4,
+          "score": 0.16507545113563538
         }
       ],
       "faithfulness": 1.0,
@@ -886,14 +1085,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.5
+      "citation_precision": 0.4
     },
     {
       "id": "tdr_ac_failure",
       "question": "What is the time limit to file a TDR for AC failure?",
       "answerable": true,
       "error": null,
-      "answer": "The time limit to file a TDR for AC failure is within 20 hours of the actual arrival time of the train at the passenger's destination station.",
+      "answer": "The time limit to file a TDR for AC failure is within 20 hours of the actual arrival time of the train at the passenger’s destination station.",
       "sources": [
         {
           "source": "irctc_cancellation_refund_rules.pdf",
@@ -914,6 +1113,16 @@
           "source": "irctc_cancellation_refund_rules.pdf",
           "page": 4,
           "score": 0.18622367084026337
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 26,
+          "score": -4.967984676361084
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 22,
+          "score": -7.056011199951172
         }
       ],
       "faithfulness": 1.0,
@@ -922,14 +1131,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.25
+      "citation_precision": 0.16666666666666666
     },
     {
       "id": "train_fully_cancelled",
       "question": "What happens to my e-ticket refund if the railway cancels the whole train?",
       "answerable": true,
       "error": null,
-      "answer": "If the railway administration cancels a train, no cancellation charge is levied, and a full refund of the fare is granted.\n\nAccording to the provided documents, if the train is cancelled due to unforeseen circumstances such as accidents, breaches, or floods, the ticket must be surrendered for refund within three days, excluding the scheduled day of departure of the train. In cases where the railway is unable to provide accommodation, a full refund is granted if the ticket is surrendered within three hours from the actual departure of the train.",
+      "answer": "In the event of a full cancellation of a train from the originating station to the destination station, an automatic full refund of the fare for confirmed e-tickets will be directly credited back to the account used for the booking. In these cases, it is not required for the user to initiate an online cancellation or file a TDR.",
       "sources": [
         {
           "source": "irctc_terms_conditions.pdf",
@@ -955,23 +1164,28 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 19,
           "score": 3.598296642303467
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 2,
+          "score": 3.3054919242858887
         }
       ],
       "faithfulness": 1.0,
-      "answer_relevance": 0.8,
+      "answer_relevance": 1.0,
       "key_facts_covered": [
-        false,
-        false
+        true,
+        true
       ],
       "is_refusal": false,
-      "citation_precision": 0.0
+      "citation_precision": 0.16666666666666666
     },
     {
       "id": "luggage_free_sleeper",
       "question": "How much luggage can I carry free in Sleeper class?",
       "answerable": true,
       "error": null,
-      "answer": "In Sleeper class, you are allowed a free luggage allowance of 40 Kgs.",
+      "answer": "In Sleeper Class, you are allowed a free luggage allowance of 40 Kgs. The maximum limit for luggage permitted in this class is 80 Kgs, and there is a marginal allowance of 10 Kgs.",
       "sources": [
         {
           "source": "indian_railways_luggage_rules.pdf",
@@ -987,23 +1201,33 @@
           "source": "indian_railways_luggage_rules.pdf",
           "page": 6,
           "score": -0.4169175922870636
+        },
+        {
+          "source": "indian_railways_luggage_rules.pdf",
+          "page": 1,
+          "score": -4.620858669281006
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 9,
+          "score": -7.772586822509766
         }
       ],
       "faithfulness": 1.0,
       "answer_relevance": 1.0,
       "key_facts_covered": [
         true,
-        false
+        true
       ],
       "is_refusal": false,
-      "citation_precision": 0.6666666666666666
+      "citation_precision": 0.4
     },
     {
       "id": "luggage_excess_unbooked",
       "question": "What is the penalty for carrying unbooked luggage above the free allowance?",
       "answerable": true,
       "error": null,
-      "answer": "The penalty for carrying unbooked luggage that exceeds the free allowance is:\n\n* **Within the marginal allowance** – the excess weight is charged at **1.5 times the luggage scale rate**.  \n* **Beyond the maximum limit** – the excess weight is charged at **six times the luggage scale rate**, with a minimum charge of **Rs. 50**.",
+      "answer": "The penalty for carrying unbooked or partially booked luggage exceeding the free allowance is as follows:\n\n1. If the luggage exceeds the free allowance but remains within the marginal allowance, it is charged at 1.5 times the luggage scale rate.\n\n2. If the luggage exceeds the maximum limit, the excess weight beyond the free allowance is charged at 6 times the luggage scale rate, subject to a minimum charge of Rs. 50.",
       "sources": [
         {
           "source": "indian_railways_luggage_rules.pdf",
@@ -1036,7 +1260,7 @@
       "question": "What is the maximum suitcase size allowed in the passenger compartment?",
       "answerable": true,
       "error": null,
-      "answer": "The maximum size for trunks, suitcases, and boxes allowed in passenger compartments as personal luggage is 100 cms x 60 cms x 25 cms (length x breadth x height). \n\nHowever, for AC-3 tier and AC Chair Car compartments, the maximum size for trunks/suitcases is restricted to 55 cms x 45 cms x 22.5 cms. If any dimension exceeds these measurements, the articles must be booked and carried in the brake van.",
+      "answer": "According to the provided documents, the maximum suitcase size allowed in passenger compartments depends on the class of travel:\n\n1. In AC-3 tier and AC Chair Car compartments, the maximum size is 55 cm x 45 cm x 22.5 cm.\n2. In other passenger compartments, the maximum size is 100 cm x 60 cm x 25 cm (length x breadth x height).\n\nIf a suitcase exceeds any of the specified dimensions for its respective compartment, it must be booked and carried in the brakevan instead of the passenger compartment.",
       "sources": [
         {
           "source": "indian_railways_luggage_rules.pdf",
@@ -1047,6 +1271,11 @@
           "source": "indian_railways_luggage_rules.pdf",
           "page": 5,
           "score": 0.4394707977771759
+        },
+        {
+          "source": "indian_railways_luggage_rules.pdf",
+          "page": 6,
+          "score": -6.749380588531494
         }
       ],
       "faithfulness": 1.0,
@@ -1056,14 +1285,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.5
+      "citation_precision": 0.3333333333333333
     },
     {
       "id": "luggage_banned_items",
       "question": "Which items are not allowed to be booked as luggage?",
       "answerable": true,
       "error": null,
-      "answer": "According to the provided documents, the following items are not permitted to be booked as luggage:\n\n* Offensive articles\n* Explosives\n* Dangerous and inflammable articles\n* Empty gas cylinders\n* Dead poultry and game\n* Acids and other corrosive substances\n* Merchandized items (not permitted for booking and carriage in the compartment as personal luggage)",
+      "answer": "According to the provided documents, the following items and conditions are not permitted or accepted for booking as luggage:\n\n*   Offensive articles, explosive, dangerous, and inflammable articles.\n*   Empty gas-cylinders.\n*   Dead poultry and game.\n*   Acids and other corrosive substances.\n*   Merchandized items are not permitted for booking and carriage in the compartment as personal luggage.\n*   Luggage that is not fully and legibly addressed in English or Hindi.\n*   Luggage that is not securely packed, unless the sender or their authorized agent executes a Forwarding Note and records the defects or improper packing.",
       "sources": [
         {
           "source": "indian_railways_luggage_rules.pdf",
@@ -1079,6 +1308,11 @@
           "source": "indian_railways_luggage_rules.pdf",
           "page": 5,
           "score": 0.4226400852203369
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 21,
+          "score": -1.547000765800476
         }
       ],
       "faithfulness": 1.0,
@@ -1089,14 +1323,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.3333333333333333
+      "citation_precision": 0.25
     },
     {
       "id": "luggage_bulky",
       "question": "When is a bulky surcharge applied on luggage?",
       "answerable": true,
       "error": null,
-      "answer": "A bulky surcharge is applied to packages weighing above 100 kgs or those exceeding the outside measurement of 1m x 1m x 0.7m.\n\nIf a package exceeds any one of these specified dimensions, it is treated as bulky even if the actual weight is less than 100 kgs. However, if only one dimension is exceeded by 10% of the prescribed measurement and the weight is within 100 kgs (on a volumetric basis), it will not be treated as bulky. \n\nWhen applied, the bulky surcharge is levied at double the normal rate.",
+      "answer": "A bulky surcharge is applied on packages that meet the following criteria:\n\n1. Packages weighing above 100 kgs.\n2. Packages exceeding 1m x 1m x 0.7m in outside measurement. If any one of these dimensions is exceeded, the package is treated as bulky even if the actual weight is less than 100 kgs on a volumetric basis.\n\nException: If one of the dimensions is exceeded by only 10% of the prescribed measurement but the weight is within 100 kgs on a volumetric basis, it will not be treated as bulky.\n\nWhen applicable, the bulky surcharge is levied at double the normal rate.",
       "sources": [
         {
           "source": "indian_railways_luggage_rules.pdf",
@@ -1112,6 +1346,16 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 21,
           "score": -6.284182071685791
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 8,
+          "score": -7.904553413391113
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 9,
+          "score": -8.505997657775879
         }
       ],
       "faithfulness": 1.0,
@@ -1121,7 +1365,7 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.3333333333333333
+      "citation_precision": 0.2
     },
     {
       "id": "pet_dog_classes",
@@ -1149,24 +1393,34 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 3,
           "score": -6.157155513763428
+        },
+        {
+          "source": "irctc_tatkal_faq.pdf",
+          "page": 2,
+          "score": -7.100507736206055
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 10,
+          "score": -8.372231483459473
         }
       ],
       "faithfulness": 1.0,
       "answer_relevance": 1.0,
       "key_facts_covered": [
         true,
-        true,
-        true
+        false,
+        false
       ],
       "is_refusal": false,
-      "citation_precision": 0.25
+      "citation_precision": 0.16666666666666666
     },
     {
       "id": "concession_cancer",
       "question": "What rail concession do cancer patients get in Sleeper and 3AC?",
       "answerable": true,
       "error": null,
-      "answer": "For cancer patients traveling for treatment or periodic check-ups, the rail concession is 100% in Sleeper (SL) and 3AC classes. For an escort accompanying a cancer patient, the concession is 75% in these classes.",
+      "answer": "Cancer patients traveling alone or with an escort for treatment or periodic check-ups are eligible for the following concessions in Sleeper (SL) and 3AC classes:\n\n- Patient: 100% concession.\n- One Escort: 75% concession.\n\nThe minimum distance restriction of 300 Kms does not apply to cancer patients and their escorts.",
       "sources": [
         {
           "source": "indian_railways_concession_rules.pdf",
@@ -1198,7 +1452,7 @@
       "question": "What concession do general category students get for going to their hometown?",
       "answerable": true,
       "error": null,
-      "answer": "General category students traveling to their hometown are eligible for a 50% concession in 2nd and Sleeper (SL) class, as well as a 50% concession in MST (Monthly Season Ticket) and QST (Quarterly Season Ticket).",
+      "answer": "General category students traveling to their hometown are eligible for the following concessions:\n\n1. A 50% concession in 2nd and Sleeper (SL) class fares.\n2. A 50% concession in Monthly Season Tickets (MST) and Quarterly Season Tickets (QST).\n\nImportant conditions and limitations:\n\n- Applicability: The concession applies only to basic fares. No concession is granted on other charges, such as reservation fees or superfast surcharges.\n- Distance: The minimum distance restriction of 300 km does not apply to students.\n- Train Exclusions: Unless specifically provided otherwise, concessions are not admissible in prestigious trains, including Rajdhani Express, Shatabdi Express, Duronto, Vande Bharat, Gatimaan, Garib Rath, Special trains, and Humsafar Express.\n- General Rules: Concessions are not permitted for any journey where the cost is covered by the Central or State Government, a local authority, a statutory body, a corporation, a government undertaking, or a university (with the exception of students participating in tournaments held or recognized by schools or universities). Additionally, only one type of concession is permitted at a time, and a concession ticket cannot be changed to a higher class even by paying the difference in fare.",
       "sources": [
         {
           "source": "indian_railways_concession_rules.pdf",
@@ -1209,6 +1463,16 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 5,
           "score": -2.0361762046813965
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 1,
+          "score": -4.545746803283691
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 1,
+          "score": -4.963224411010742
         }
       ],
       "faithfulness": 1.0,
@@ -1218,14 +1482,14 @@
         false
       ],
       "is_refusal": false,
-      "citation_precision": 0.5
+      "citation_precision": 0.25
     },
     {
       "id": "concession_min_distance",
       "question": "Is there a minimum distance for railway concessions to apply?",
       "answerable": true,
       "error": null,
-      "answer": "Yes, there is a minimum distance requirement for railway concessions. Concessions are generally admissible subject to a minimum distance of 300 kms.\n\nHowever, this distance restriction does not apply to the following categories:\n* Students\n* Blind persons\n* Orthopaedically handicapped/paraplegic persons\n* TB and Cancer patients\n* Kidney patients\n* Non-infectious leprosy patients\n* Mentally retarded persons\n* Thalassemia major disease patients\n* Heart and Haemophilia patients and their escorts (wherever admissible under the rules)\n\nAdditionally, the distance restrictions otherwise applicable to the general public for travel in each individual train apply to the issuance of concessional tickets.",
+      "answer": "Yes, concessions for Indian Railways are generally subject to a minimum distance of 300 Kms.\n\nHowever, this distance restriction does not apply to the following categories:\n- Students\n- Blind persons\n- Orthopaedically handicapped/paraplegic persons\n- TB and Cancer patients\n- Kidney patients\n- Non-infectious leprosy patients\n- Mentally retarded persons\n- Thalassemia major disease patients\n- Heart and Haemophilia patients\n- Escorts for the above patients (wherever admissible under the rules)\n\nPlease note that distance restrictions otherwise applicable to the general public for travel in each individual train also apply to the issue of concessional tickets.",
       "sources": [
         {
           "source": "indian_railways_concession_rules.pdf",
@@ -1257,7 +1521,7 @@
       "question": "Can I use a concession ticket on Rajdhani or Vande Bharat trains?",
       "answerable": true,
       "error": null,
-      "answer": "No, concession is not admissible on prestigious trains like Rajdhani Express and Vande Bharat, unless otherwise specifically provided.",
+      "answer": "According to the provided documents, concession is not admissible on prestigious trains, which include Rajdhani Express and Vande Bharat.",
       "sources": [
         {
           "source": "indian_railways_concession_rules.pdf",
@@ -1273,6 +1537,11 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 6,
           "score": -0.4869541525840759
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 1,
+          "score": -2.518040895462036
         }
       ],
       "faithfulness": 1.0,
@@ -1281,14 +1550,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.3333333333333333
+      "citation_precision": 0.25
     },
     {
       "id": "season_ticket_distance",
       "question": "Up to what distance are season tickets issued?",
       "answerable": true,
       "error": null,
-      "answer": "Season tickets are issued up to 150 km. Season tickets for more than 150 km are issued only on those sections where they were being issued prior to 1951, excluding sections where they have been withdrawn due to lack of demand.",
+      "answer": "Season tickets are generally issued up to a maximum distance of 150 Kms. \n\nFor distances exceeding 150 Kms, season tickets are issued only on sections where they were being issued prior to 1951, provided those services have not been withdrawn due to a lack of demand.",
       "sources": [
         {
           "source": "indian_railways_concession_rules.pdf",
@@ -1314,7 +1583,7 @@
       "question": "Who is eligible for free monthly season tickets as students?",
       "answerable": true,
       "error": null,
-      "answer": "According to the provided documents, the facility of Free Monthly Season Tickets (MSTs) is available to the following students for commuting daily between stations serving their place of residence and school:\n\n* Boy students studying in classes up to the 10th standard.\n* Girl students studying in classes up to the 12th standard.\n\nThese free MSTs are subject to the following conditions:\n* They are issued for second class only.\n* They are not valid for travel in any Mail/Express or superfast train.\n* They are issued for a maximum distance of 150 kilometers.\n* Only MSTs are issued; Quarterly Season Tickets (QSTs) are not available under this facility.",
+      "answer": "The facility of free Monthly Season Tickets (MSTs) is available to the following students for commuting daily between the stations serving their place of residence and school:\n\n- Boy students studying in classes up to 10th standard.\n- Girl students studying in classes up to 12th standard.\n\nThese free MSTs are subject to the following conditions:\n\n- They are issued for second class only and are not valid for travel in any Mail/Express train, including superfast trains.\n- Only MSTs are issued; Quarterly Season Tickets (QSTs) are not issued.\n- They are issued up to a maximum distance of 150 kilometers.",
       "sources": [
         {
           "source": "indian_railways_concession_rules.pdf",
@@ -1325,6 +1594,11 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 8,
           "score": -4.215469837188721
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 5,
+          "score": -5.435953617095947
         }
       ],
       "faithfulness": 1.0,
@@ -1335,14 +1609,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.5
+      "citation_precision": 0.3333333333333333
     },
     {
       "id": "duplicate_ticket_after_chart",
       "question": "How much do I pay for a duplicate of a lost reserved ticket after the chart is prepared?",
       "answerable": true,
       "error": null,
-      "answer": "If a duplicate ticket in lieu of a lost or misplaced reserved ticket is sought after the preparation of the reservation chart, it will be issued upon payment of a charge equivalent to 50 percent of the total fare.",
+      "answer": "If you seek a duplicate ticket for a lost or misplaced reserved ticket after the reservation chart of the concerned train has been prepared, you must pay a charge equivalent to 50 percent of the total fare.",
       "sources": [
         {
           "source": "indian_railways_concession_rules.pdf",
@@ -1358,6 +1632,11 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 20,
           "score": -0.002808358520269394
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 16,
+          "score": -1.9510583877563477
         }
       ],
       "faithfulness": 1.0,
@@ -1367,7 +1646,7 @@
         false
       ],
       "is_refusal": false,
-      "citation_precision": 0.6666666666666666
+      "citation_precision": 0.5
     },
     {
       "id": "duplicate_ticket_fir",
@@ -1390,6 +1669,11 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 21,
           "score": 2.9202754497528076
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 20,
+          "score": 2.8990933895111084
         }
       ],
       "faithfulness": 1.0,
@@ -1398,14 +1682,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.3333333333333333
+      "citation_precision": 0.25
     },
     {
       "id": "ac_failure_refund",
       "question": "If the AC doesn't work in my 3-tier AC coach, what refund do I get?",
       "answerable": true,
       "error": null,
-      "answer": "If the air-conditioning facility fails in an AC 3-tier coach for a portion of the journey, the refund granted is the difference between the AC 3-tier sleeper class fare and the sleeper class fare (Mail and Express).\n\nTo claim this, you should approach the Guard, Conductor, or TTE In-charge of the coach to obtain the requisite Guard Certificate.",
+      "answer": "If the air-conditioning facility fails in your 3-tier AC coach, you are entitled to a refund for the portion of the journey where the service was not provided. The amount refunded is the difference between the air-conditioned 3-tier sleeper class fare and the sleeper class fare (Mail and Express).\n\nTo process this, you must approach the Guard, Conductor, or TTE In-charge of the coach to obtain a Guard Certificate.",
       "sources": [
         {
           "source": "indian_railways_concession_rules.pdf",
@@ -1431,6 +1715,16 @@
           "source": "indian_railways_luggage_rules.pdf",
           "page": 2,
           "score": -4.853341579437256
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 10,
+          "score": -5.479180335998535
+        },
+        {
+          "source": "irctc_tatkal_faq.pdf",
+          "page": 2,
+          "score": -5.709743499755859
         }
       ],
       "faithfulness": 1.0,
@@ -1439,14 +1733,14 @@
         true
       ],
       "is_refusal": false,
-      "citation_precision": 0.2
+      "citation_precision": 0.14285714285714285
     },
     {
       "id": "unanswerable_wifi",
       "question": "Is free Wi-Fi available on Indian trains?",
       "answerable": false,
       "error": null,
-      "answer": "The provided documents do not contain any information about free Wi‑Fi on Indian trains.",
+      "answer": "The available documents do not provide information regarding the availability of free Wi-Fi on Indian trains.",
       "sources": [
         {
           "source": "indian_railways_concession_rules.pdf",
@@ -1467,6 +1761,11 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 19,
           "score": -5.104531764984131
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 15,
+          "score": -5.365930557250977
         }
       ],
       "faithfulness": 1.0,
@@ -1480,7 +1779,7 @@
       "question": "What is the price of a vegetarian meal on the Rajdhani Express?",
       "answerable": false,
       "error": null,
-      "answer": "The provided documents do not contain information regarding the price of a vegetarian meal on the Rajdhani Express.",
+      "answer": "The available documents do not provide information regarding the price of a vegetarian meal on the Rajdhani Express.",
       "sources": [
         {
           "source": "indian_railways_concession_rules.pdf",
@@ -1506,6 +1805,16 @@
           "source": "indian_railways_concession_rules.pdf",
           "page": 10,
           "score": -10.837789535522461
+        },
+        {
+          "source": "indian_railways_luggage_rules.pdf",
+          "page": 1,
+          "score": -10.999610900878906
+        },
+        {
+          "source": "indian_railways_luggage_rules.pdf",
+          "page": 3,
+          "score": -11.113386154174805
         }
       ],
       "faithfulness": 1.0,
@@ -1519,7 +1828,7 @@
       "question": "How much does a platform ticket cost at New Delhi station?",
       "answerable": false,
       "error": null,
-      "answer": "The available documents do not provide information regarding the cost of a platform ticket at New Delhi station.",
+      "answer": "The available documents do not provide the cost of a platform ticket at New Delhi station.",
       "sources": [
         {
           "source": "irctc_cancellation_refund_rules.pdf",
@@ -1540,6 +1849,16 @@
           "source": "irctc_terms_conditions.pdf",
           "page": 7,
           "score": -7.986265659332275
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 12,
+          "score": -8.765429496765137
+        },
+        {
+          "source": "irctc_terms_conditions.pdf",
+          "page": 1,
+          "score": -8.994461059570312
         }
       ],
       "faithfulness": 1.0,

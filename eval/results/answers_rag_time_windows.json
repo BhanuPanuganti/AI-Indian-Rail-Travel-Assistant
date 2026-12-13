@@ -1,0 +1,335 @@
+{
+  "generated_at": "2026-12-13T14:07:05.004217+00:00",
+  "summary": {
+    "n_questions": 8,
+    "n_errors": 0,
+    "faithfulness": 0.875,
+    "answer_relevance": 1.0,
+    "key_fact_recall": 0.875,
+    "citation_precision": 0.21875,
+    "correct_refusal_rate": NaN,
+    "false_refusal_rate": 0.0,
+    "latency_p50_s": 4.336416199999803,
+    "latency_p95_s": 6.49331710000115,
+    "llm_calls": 16,
+    "llm_fallbacks": 0,
+    "llm_errors": 0,
+    "input_tokens": 12295,
+    "output_tokens": 5672
+  },
+  "rows": [
+    {
+      "id": "cancel_72h",
+      "question": "How much is deducted if I cancel a confirmed AC Chair Car ticket 72 hours before departure?",
+      "answerable": true,
+      "error": null,
+      "answer": "If you cancel a confirmed AC Chair Car ticket 72 hours before the scheduled departure, your request falls into the category of tickets cancelled online more than forty-eight (48) hours in advance.\n\nAccording to the cancellation rules, the deduction for an AC Chair Car (CC) ticket in this range is a flat rate of ₹180/- plus GST per passenger.",
+      "sources": [
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 1,
+          "score": 7.432249546051025
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 15,
+          "score": 4.1470255851745605
+        },
+        {
+          "source": "indian_railways_luggage_rules.pdf",
+          "page": 2,
+          "score": 0.6426473259925842
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 16,
+          "score": 0.3323512673377991
+        }
+      ],
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0,
+      "key_facts_covered": [
+        true
+      ],
+      "is_refusal": false,
+      "citation_precision": 0.25
+    },
+    {
+      "id": "cancel_47h",
+      "question": "What is the cancellation charge for a confirmed ticket 47 hours before departure?",
+      "answerable": true,
+      "error": null,
+      "answer": "For a confirmed ticket cancelled 47 hours before the scheduled departure of the train, the cancellation charge falls under the range of \"between forty-eight (48) hours and up to twelve (12) hours before the scheduled departure of the train.\"\n\nIn this range, the cancellation charge is 25 percent of the fare, subject to a minimum cancellation charge plus applicable GST for all AC classes. The minimum cancellation charges are as follows:\n\n* Executive Class (EC): 240 Rupees + GST\n* AC Chair Car (CC): 180 Rupees + GST",
+      "sources": [
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 1,
+          "score": 6.815112590789795
+        },
+        {
+          "source": "indian_railways_luggage_rules.pdf",
+          "page": 2,
+          "score": 5.348812103271484
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 15,
+          "score": 5.3416972160339355
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 2,
+          "score": 5.131434917449951
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 11,
+          "score": 5.02911376953125
+        }
+      ],
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0,
+      "key_facts_covered": [
+        true
+      ],
+      "is_refusal": false,
+      "citation_precision": 0.2
+    },
+    {
+      "id": "cancel_20h",
+      "question": "How much is deducted if I cancel a confirmed ticket 20 hours before departure?",
+      "answerable": true,
+      "error": null,
+      "answer": "For a confirmed ticket cancelled 20 hours before departure, the deduction depends on the mode of cancellation:\n\nIf you cancel the ticket online:\nThe cancellation falls within the range of between forty-eight (48) hours and up to twelve (12) hours before the scheduled departure. In this case, the deduction is 25 percent of the fare, subject to the minimum cancellation charge (flat rate of 240 rupees + GST for Executive Class or 180 rupees + GST for AC Chair Car) plus applicable GST for all AC classes.\n\nIf you cancel the ticket at a station counter:\nThe cancellation falls within the range of between twenty-four hours and four hours before the scheduled departure. In this case, the deduction is 25 percent of the fare, subject to the minimum flat rate mentioned in clause (a) (which is 70 rupees for AC First/Executive Class, 60 rupees for AC 2-tier/3-tier/First/Chair Car, 40 rupees for Sleeper, and 20 rupees for Second class).",
+      "sources": [
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 1,
+          "score": 7.7734174728393555
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 15,
+          "score": 5.319057941436768
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 2,
+          "score": 3.573127508163452
+        },
+        {
+          "source": "indian_railways_luggage_rules.pdf",
+          "page": 2,
+          "score": 3.258465051651001
+        }
+      ],
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0,
+      "key_facts_covered": [
+        true
+      ],
+      "is_refusal": false,
+      "citation_precision": 0.25
+    },
+    {
+      "id": "cancel_13h",
+      "question": "I want to cancel my confirmed ticket 13 hours before the train leaves. What will I lose?",
+      "answerable": true,
+      "error": null,
+      "answer": "For a confirmed ticket cancelled online 13 hours before the scheduled departure of the train, you fall into the range of \"between forty-eight hours (48) and up to twelve (12) hours.\"\n\nIn this case, the cancellation charges deducted will be 25% (Twenty-Five percent) of the fare, subject to the minimum cancellation charge (at the flat rate specified in clause 1a) plus applicable GST for all AC classes.",
+      "sources": [
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 1,
+          "score": 3.7793424129486084
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 16,
+          "score": 3.6270809173583984
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 3,
+          "score": 2.6663029193878174
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 15,
+          "score": 2.3406519889831543
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 19,
+          "score": 2.006175994873047
+        }
+      ],
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0,
+      "key_facts_covered": [
+        true
+      ],
+      "is_refusal": false,
+      "citation_precision": 0.2
+    },
+    {
+      "id": "cancel_11h",
+      "question": "What is the cancellation charge for a confirmed ticket 11 hours before departure?",
+      "answerable": true,
+      "error": null,
+      "answer": "For a confirmed ticket cancelled online 11 hours before the scheduled departure of the train, which falls within the range of \"within twelve (12) hours and up to four hours\" before departure, the cancellation charge is 50 percent of the fare.\n\nThis charge is subject to the minimum cancellation charge plus applicable GST for all AC classes, as specified below:\n\n- Executive Class (EC): 240 rupees plus GST.\n- AC Chair Car (CC): 180 rupees plus GST.",
+      "sources": [
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 1,
+          "score": 6.9674835205078125
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 2,
+          "score": 6.007730484008789
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 15,
+          "score": 5.929664134979248
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 11,
+          "score": 5.387898921966553
+        },
+        {
+          "source": "indian_railways_luggage_rules.pdf",
+          "page": 2,
+          "score": 5.285698413848877
+        }
+      ],
+      "faithfulness": 0.0,
+      "answer_relevance": 1.0,
+      "key_facts_covered": [
+        false
+      ],
+      "is_refusal": false,
+      "citation_precision": 0.2
+    },
+    {
+      "id": "cancel_10h",
+      "question": "What is the cancellation charge for a confirmed ticket 10 hours before departure?",
+      "answerable": true,
+      "error": null,
+      "answer": "For a confirmed ticket cancelled 10 hours before the scheduled departure of the train, which falls within the range of \"within twelve (12) hours and up to four hours\" before departure, the cancellation charge is 50 percent of the fare, subject to the minimum cancellation charge plus applicable GST for all AC classes.\n\nThe minimum cancellation charge (referenced from clause 1(a)) is as follows:\n- Executive Class (EC): 240 rupees + GST\n- AC Chair Car (CC): 180 rupees + GST",
+      "sources": [
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 1,
+          "score": 6.486989498138428
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 15,
+          "score": 6.191142559051514
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 2,
+          "score": 5.997525215148926
+        },
+        {
+          "source": "indian_railways_luggage_rules.pdf",
+          "page": 2,
+          "score": 5.663564205169678
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 11,
+          "score": 5.316552639007568
+        }
+      ],
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0,
+      "key_facts_covered": [
+        true
+      ],
+      "is_refusal": false,
+      "citation_precision": 0.2
+    },
+    {
+      "id": "cancel_5h",
+      "question": "My train leaves in 5 hours. How much is deducted if I cancel my confirmed ticket now?",
+      "answerable": true,
+      "error": null,
+      "answer": "Since your train leaves in 5 hours, your request falls within the range of \"within twelve (12) hours and up to four hours before the scheduled departure of the train.\"\n\nIf you cancel your confirmed ticket online during this time, the cancellation charge is 50% of the fare, subject to the minimum cancellation charge per passenger plus applicable GST for all AC classes. The minimum cancellation charges are as follows:\n\n- Executive Class (EC): ₹240/- + GST\n- AC Chair Car (CC): ₹180/- + GST",
+      "sources": [
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 1,
+          "score": 5.43032169342041
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 15,
+          "score": 2.513655424118042
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 11,
+          "score": 1.0858229398727417
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 2,
+          "score": 1.0255260467529297
+        }
+      ],
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0,
+      "key_facts_covered": [
+        true
+      ],
+      "is_refusal": false,
+      "citation_precision": 0.25
+    },
+    {
+      "id": "cancel_3h",
+      "question": "Can I get a refund if I cancel a confirmed ticket 3 hours before departure?",
+      "answerable": true,
+      "error": null,
+      "answer": "Based on the provided documents, no refund is admissible for a confirmed ticket if it is not cancelled online or if a TDR is not filed online at least four hours before the scheduled departure of the train. Since three hours before departure is within the period of less than four hours, you are not eligible for a refund for a standard confirmed ticket.\n\nThere is an exception: if the railway administration is unable to provide accommodation for any reason, a full refund of the fare is granted if the ticket is surrendered for refund within three hours from the actual departure of the train.",
+      "sources": [
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 16,
+          "score": 7.558142185211182
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 3,
+          "score": 6.433864593505859
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 2,
+          "score": 5.356128692626953
+        },
+        {
+          "source": "indian_railways_concession_rules.pdf",
+          "page": 19,
+          "score": 5.351624488830566
+        },
+        {
+          "source": "irctc_cancellation_refund_rules.pdf",
+          "page": 1,
+          "score": 5.342504978179932
+        }
+      ],
+      "faithfulness": 1.0,
+      "answer_relevance": 1.0,
+      "key_facts_covered": [
+        true
+      ],
+      "is_refusal": false,
+      "citation_precision": 0.2
+    }
+  ]
+}
