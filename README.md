@@ -41,7 +41,7 @@ flowchart LR
     TA --> DB
     TA --> RR
     RAG --> HR["Hybrid retrieval<br/>Qdrant Cloud vectors + BM25<br/>fused with RRF"]
-    HR --> RK["Cross-encoder rerank<br/>top 15 → top 7"]
+    HR --> RK["Cross-encoder rerank<br/>top 20 → top 7"]
     RK --> GEN["LLM answer<br/>with citations"]
 ```
 
@@ -52,7 +52,7 @@ flowchart LR
 | Timetable | 186k stops from the 2017 Indian Railways dataset in an indexed SQLite file; one SQL self-join finds direct trains |
 | Live status | RailRadar API, optional; cached for 5 minutes and capped at a monthly request budget so the free plan (100 requests/month) is never exceeded |
 | Retrieval | `BAAI/bge-small-en-v1.5` embeddings in Qdrant Cloud + BM25 keyword search, merged with Reciprocal Rank Fusion |
-| Reranking | `ms-marco-MiniLM-L-6-v2` cross-encoder (int8), scoring 15 candidates down to 7 |
+| Reranking | `ms-marco-MiniLM-L-6-v2` cross-encoder (int8), scoring 20 candidates down to 7 |
 | Model runtime | fastembed on ONNX Runtime (no PyTorch), so the whole backend runs in under 512 MB (peak 381 MiB measured in Docker) |
 | Chat memory | Last 20 messages for each of the 200 most recent conversations, in memory |
 | Frontend | Streamlit: search panel, live status panel, chat panel with source labels |
@@ -77,12 +77,12 @@ Offline evaluation lives in `eval/` and unit tests in `tests/`; neither runs in 
 |---|---|---|---|---|---|---|---|---|
 | BM25 only | 0.762 | 0.881 | 0.881 | 0.881 | 0.810 | 0.535 | 0.821 | 0.829 |
 | Vector only | 0.786 | 0.905 | 0.929 | 0.952 | 0.851 | 0.583 | 0.871 | 0.883 |
-| Hybrid (RRF) | 0.810 | 0.857 | 0.929 | 0.952 | 0.851 | 0.597 | 0.877 | 0.909 |
-| **Hybrid + rerank (production)** | **0.905** | **0.976** | **0.976** | **1.000** | **0.937** | **0.652** | **0.931** | **0.970** |
+| Hybrid (RRF) | 0.810 | 0.905 | 0.905 | 0.952 | 0.853 | 0.598 | 0.845 | 0.901 |
+| **Hybrid + rerank (production)** | **0.905** | **0.976** | **0.976** | **1.000** | **0.937** | **0.645** | **0.931** | **0.970** |
 
-The LLM gets the top 7 passages. That cut-off was raised from 5 partly because of this question set, so Hit@7 is not an independent result.
+The reranker scores 20 candidates and the LLM gets the top 7. Both numbers were raised (from 15 and 5) partly because of this question set, so these are not independent results.
 
-The reranker adds the most: +9.5 points Hit@1 over hybrid retrieval. Scores are identical against the live Qdrant collection and an in-memory index, and identical to the original PyTorch models apart from nDCG@5 (0.655 → 0.652 with the int8 reranker).
+The reranker adds the most: +9.5 points Hit@1 over hybrid retrieval. Scores are identical against the live Qdrant collection and an in-memory index, and with 15 candidates they were identical to the original PyTorch models apart from nDCG@5 (0.655 → 0.652 with the int8 reranker).
 
 ### Intent router
 
@@ -113,7 +113,7 @@ Notes:
 - The judge is the same Gemini model as the generator, so treat these scores as indicative rather than absolute.
 - Citation precision is low by design: every answer lists every retrieved page as a source, not only the pages the answer used. Going from 5 to 7 passages lowered it further.
 - All 45 questions completed, with no Groq fallbacks.
-- The wrongly declined question asks for the hours of internet booking. The documents contain the answer, but the passage that states it did not reach the LLM.
+- These scores were measured with 15 reranking candidates. The wrongly declined question asks for the hours of internet booking: the passage with the answer did not reach the LLM. With 20 candidates it ranks first and the question is answered correctly.
 - Answers missing a key fact are listed in [`eval/results/answers.md`](eval/results/answers.md).
 
 ### Tests

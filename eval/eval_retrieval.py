@@ -38,11 +38,11 @@ from eval.metrics import hit_at_k, ndcg_at_k, page_recall_at_k, reciprocal_rank
 
 from backend.rag.bm25_store import bm25_search
 from backend.rag.hybrid_retriever import reciprocal_rank_fusion
-from backend.rag.reranker import ANSWER_PASSAGES, score
+from backend.rag.reranker import ANSWER_PASSAGES, CANDIDATE_PASSAGES, score
 from backend.rag.retriever import embed_texts, retrieve
 
 K_VALUES = (1, 3, 5, ANSWER_PASSAGES)
-CANDIDATE_K = 15   # matches rag_service.answer_question -> rerank(candidate_k=15)
+CANDIDATE_K = CANDIDATE_PASSAGES  # same as production
 MRR_K = 5          # cut-off for MRR
 
 

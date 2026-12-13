@@ -16,7 +16,7 @@ User question
         → hybrid_search() (hybrid_retriever.py)
           → retrieve() (retriever.py)       ← Qdrant dense vector search
           → bm25_search() (bm25_store.py)   ← BM25 keyword search
-        ← Reciprocal Rank Fusion (top 15 candidates)
+        ← Reciprocal Rank Fusion (top 20 candidates)
       ← cross-encoder reranking (top 7)
     ← context building
     → LLM synthesis (Gemini / Groq fallback)
@@ -107,23 +107,23 @@ rrf_score(doc) += 1 / (k + rank)
 
 where `k = 60` (standard smoothing constant) and `rank` is the document's 1-based position in a result list.
 
-A document that ranks highly in **both** lists accumulates a higher RRF score than one ranked highly in only one. The merged list is sorted by RRF score descending, and the top **15 candidates** proceed to reranking.
+A document that ranks highly in **both** lists accumulates a higher RRF score than one ranked highly in only one. The merged list is sorted by RRF score descending, and the top **20 candidates** proceed to reranking.
 
 ---
 
 ## Reranking (`reranker.py`)
 
-The 15 hybrid candidates are rescored by **`cross-encoder/ms-marco-MiniLM-L6-v2`**.
+The 20 hybrid candidates are rescored by **`cross-encoder/ms-marco-MiniLM-L6-v2`**.
 
 Unlike bi-encoder retrieval (which encodes query and document separately and compares their embeddings), a cross-encoder takes the query and a candidate document as a **joint input** and outputs a single relevance score. This is more precise because the model attends to the full relationship between the two texts.
 
 Steps:
 
-1. Form 15 `(query, chunk_text)` pairs.
+1. Form 20 `(query, chunk_text)` pairs.
 2. fastembed's `TextCrossEncoder` (ONNX export of `ms-marco-MiniLM-L-6-v2`) scores all pairs in one batch.
 3. Sort descending by score; keep the top **7**.
 
-**Why reranking?** Hybrid retrieval broadens recall (15 candidates). Reranking sharpens precision (top 7 for LLM context), discarding lower-relevance chunks and reducing noise in the prompt.
+**Why reranking?** Hybrid retrieval broadens recall (20 candidates). Reranking sharpens precision (top 7 for LLM context), discarding lower-relevance chunks and reducing noise in the prompt.
 
 ---
 

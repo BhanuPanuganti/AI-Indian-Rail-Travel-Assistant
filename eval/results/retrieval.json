@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-13T11:33:31.717961+00:00",
+  "generated_at": "2026-12-13T15:53:13.122063+00:00",
   "vector_backend": "local",
   "n_questions": 42,
   "methods": {
     "bm25": {
       "summary": {
-        "latency_ms": 0.800976190692468,
+        "latency_ms": 0.34260000003476826,
         "mrr": 0.8095238095238095,
         "hit@1": 0.7619047619047619,
         "ndcg@1": 0.7619047619047619,
@@ -23,7 +23,7 @@
       "per_question": [
         {
           "id": "eticket_id_proofs",
-          "latency_ms": 0.90970000019297,
+          "latency_ms": 0.5631999993056525,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -49,7 +49,7 @@
         },
         {
           "id": "eticket_digilocker",
-          "latency_ms": 0.7011999987298623,
+          "latency_ms": 0.36109999928157777,
           "mrr": 1.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p6",
@@ -75,7 +75,7 @@
         },
         {
           "id": "eticket_cancel_how",
-          "latency_ms": 0.8799000024737325,
+          "latency_ms": 0.4058999984408729,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -101,7 +101,7 @@
         },
         {
           "id": "eticket_partial_cancel",
-          "latency_ms": 0.6031999982951675,
+          "latency_ms": 0.2548000011302065,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -127,7 +127,7 @@
         },
         {
           "id": "eticket_student_concession",
-          "latency_ms": 0.7660000010218937,
+          "latency_ms": 0.3375999986019451,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -153,7 +153,7 @@
         },
         {
           "id": "eticket_break_journey",
-          "latency_ms": 0.6786000012652948,
+          "latency_ms": 0.2905000001192093,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -179,7 +179,7 @@
         },
         {
           "id": "booking_quotas_online",
-          "latency_ms": 0.6552000013471115,
+          "latency_ms": 0.2815000007103663,
           "mrr": 1.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p1",
@@ -205,7 +205,7 @@
         },
         {
           "id": "booking_hours",
-          "latency_ms": 0.5457000006572343,
+          "latency_ms": 0.24450000273645855,
           "mrr": 0.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -231,7 +231,7 @@
         },
         {
           "id": "advance_reservation_period",
-          "latency_ms": 1.1257999976805877,
+          "latency_ms": 0.47389999963343143,
           "mrr": 0.3333333333333333,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -257,7 +257,7 @@
         },
         {
           "id": "eticket_cancel_counter",
-          "latency_ms": 0.7218999999167863,
+          "latency_ms": 0.3080000024056062,
           "mrr": 0.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -283,7 +283,7 @@
         },
         {
           "id": "cancel_problem_email",
-          "latency_ms": 0.960600002144929,
+          "latency_ms": 0.32500000088475645,
           "mrr": 0.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -309,7 +309,7 @@
         },
         {
           "id": "tatkal_opening_time",
-          "latency_ms": 0.8898999985831324,
+          "latency_ms": 0.33089999851654284,
           "mrr": 0.5,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -335,7 +335,7 @@
         },
         {
           "id": "tatkal_classes",
-          "latency_ms": 0.6513000007544179,
+          "latency_ms": 0.24370000028284267,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -361,7 +361,7 @@
         },
         {
           "id": "tatkal_charges",
-          "latency_ms": 0.5975999993097503,
+          "latency_ms": 0.16350000078091398,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -387,7 +387,7 @@
         },
         {
           "id": "tatkal_sleeper_max",
-          "latency_ms": 1.048800000717165,
+          "latency_ms": 0.26980000257026404,
           "mrr": 0.3333333333333333,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -413,7 +413,7 @@
         },
         {
           "id": "tatkal_refund",
-          "latency_ms": 0.8535000015399419,
+          "latency_ms": 0.3193000011378899,
           "mrr": 0.5,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -439,7 +439,7 @@
         },
         {
           "id": "tatkal_concession",
-          "latency_ms": 0.5528000001504552,
+          "latency_ms": 0.2275000006193295,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -465,7 +465,7 @@
         },
         {
           "id": "tatkal_ladies_quota",
-          "latency_ms": 0.5913000022701453,
+          "latency_ms": 0.24629999825265259,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -491,7 +491,7 @@
         },
         {
           "id": "tatkal_max_passengers",
-          "latency_ms": 0.7972000021254644,
+          "latency_ms": 0.31289999969885685,
           "mrr": 1.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p7",
@@ -517,7 +517,7 @@
         },
         {
           "id": "cancel_more_48h",
-          "latency_ms": 1.0610999997879844,
+          "latency_ms": 0.4429000000527594,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -543,7 +543,7 @@
         },
         {
           "id": "cancel_12_to_4h",
-          "latency_ms": 1.063100000465056,
+          "latency_ms": 0.4498000016610604,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -569,7 +569,7 @@
         },
         {
           "id": "cancel_48_to_12h",
-          "latency_ms": 1.034000000800006,
+          "latency_ms": 0.4346999994595535,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -595,7 +595,7 @@
         },
         {
           "id": "waitlist_cancel_charge",
-          "latency_ms": 0.6127999986347277,
+          "latency_ms": 0.25129999994533136,
           "mrr": 0.3333333333333333,
           "retrieved": [
             "irctc_tatkal_faq.pdf p2",
@@ -621,7 +621,7 @@
         },
         {
           "id": "waitlist_after_chart",
-          "latency_ms": 1.0087000009662006,
+          "latency_ms": 0.4087999986950308,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -647,7 +647,7 @@
         },
         {
           "id": "train_late_3h",
-          "latency_ms": 1.3759000030404422,
+          "latency_ms": 0.5333999979484361,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p3",
@@ -673,7 +673,7 @@
         },
         {
           "id": "tdr_ac_failure",
-          "latency_ms": 0.7587000000057742,
+          "latency_ms": 0.3226999979233369,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p3",
@@ -699,7 +699,7 @@
         },
         {
           "id": "train_fully_cancelled",
-          "latency_ms": 0.87599999824306,
+          "latency_ms": 0.37349999911384657,
           "mrr": 0.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -725,7 +725,7 @@
         },
         {
           "id": "luggage_free_sleeper",
-          "latency_ms": 0.6823000003350899,
+          "latency_ms": 0.2776000001176726,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p5",
@@ -751,7 +751,7 @@
         },
         {
           "id": "luggage_excess_unbooked",
-          "latency_ms": 0.7608999985677656,
+          "latency_ms": 0.3144000002066605,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p5",
@@ -777,7 +777,7 @@
         },
         {
           "id": "luggage_suitcase_size",
-          "latency_ms": 0.7149999983084854,
+          "latency_ms": 0.2958000004582573,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p4",
@@ -803,7 +803,7 @@
         },
         {
           "id": "luggage_banned_items",
-          "latency_ms": 0.667500000417931,
+          "latency_ms": 0.27919999774894677,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p4",
@@ -829,7 +829,7 @@
         },
         {
           "id": "luggage_bulky",
-          "latency_ms": 0.5361000003176741,
+          "latency_ms": 0.2282999994349666,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p4",
@@ -855,7 +855,7 @@
         },
         {
           "id": "pet_dog_classes",
-          "latency_ms": 0.7729999997536652,
+          "latency_ms": 0.5270000001473818,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p6",
@@ -881,7 +881,7 @@
         },
         {
           "id": "concession_cancer",
-          "latency_ms": 0.6899999971210491,
+          "latency_ms": 0.3298999981780071,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p2",
@@ -907,7 +907,7 @@
         },
         {
           "id": "concession_students_hometown",
-          "latency_ms": 0.7570000016130507,
+          "latency_ms": 0.3319000024930574,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p3",
@@ -933,7 +933,7 @@
         },
         {
           "id": "concession_min_distance",
-          "latency_ms": 0.6483999968622811,
+          "latency_ms": 0.28390000079525635,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p5",
@@ -959,7 +959,7 @@
         },
         {
           "id": "concession_premium_trains",
-          "latency_ms": 0.7685000018682331,
+          "latency_ms": 0.351099999534199,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p5",
@@ -985,7 +985,7 @@
         },
         {
           "id": "season_ticket_distance",
-          "latency_ms": 0.5544000014197081,
+          "latency_ms": 0.23470000087399967,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p8",
@@ -1011,7 +1011,7 @@
         },
         {
           "id": "free_mst_students",
-          "latency_ms": 0.6475000009231735,
+          "latency_ms": 0.27459999910206534,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p9",
@@ -1037,7 +1037,7 @@
         },
         {
           "id": "duplicate_ticket_after_chart",
-          "latency_ms": 1.1169999997946434,
+          "latency_ms": 0.48040000183391385,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p12",
@@ -1063,7 +1063,7 @@
         },
         {
           "id": "duplicate_ticket_fir",
-          "latency_ms": 0.9827000030782074,
+          "latency_ms": 0.4431000015756581,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p22",
@@ -1089,7 +1089,7 @@
         },
         {
           "id": "ac_failure_refund",
-          "latency_ms": 1.0201999975834042,
+          "latency_ms": 0.5602999990514945,
           "mrr": 0.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -1117,7 +1117,7 @@
     },
     "vector": {
       "summary": {
-        "latency_ms": 17.71238571425437,
+        "latency_ms": 10.522102381444364,
         "mrr": 0.8511904761904762,
         "hit@1": 0.7857142857142857,
         "ndcg@1": 0.7857142857142857,
@@ -1135,7 +1135,7 @@
       "per_question": [
         {
           "id": "eticket_id_proofs",
-          "latency_ms": 26.54450000045472,
+          "latency_ms": 9.736399999383138,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p1",
@@ -1161,7 +1161,7 @@
         },
         {
           "id": "eticket_digilocker",
-          "latency_ms": 17.210900001373375,
+          "latency_ms": 9.70700000107172,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p1",
@@ -1187,7 +1187,7 @@
         },
         {
           "id": "eticket_cancel_how",
-          "latency_ms": 18.949900000734488,
+          "latency_ms": 10.231000000203494,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -1213,7 +1213,7 @@
         },
         {
           "id": "eticket_partial_cancel",
-          "latency_ms": 12.744100000418257,
+          "latency_ms": 8.663000000524335,
           "mrr": 0.5,
           "retrieved": [
             "irctc_terms_conditions.pdf p6",
@@ -1239,7 +1239,7 @@
         },
         {
           "id": "eticket_student_concession",
-          "latency_ms": 13.100000000122236,
+          "latency_ms": 9.00550000005751,
           "mrr": 0.5,
           "retrieved": [
             "irctc_terms_conditions.pdf p5",
@@ -1265,7 +1265,7 @@
         },
         {
           "id": "eticket_break_journey",
-          "latency_ms": 15.008899998065317,
+          "latency_ms": 10.11819999985164,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -1291,7 +1291,7 @@
         },
         {
           "id": "booking_quotas_online",
-          "latency_ms": 13.651900000695605,
+          "latency_ms": 10.120399998413632,
           "mrr": 0.25,
           "retrieved": [
             "irctc_terms_conditions.pdf p5",
@@ -1317,7 +1317,7 @@
         },
         {
           "id": "booking_hours",
-          "latency_ms": 18.93740000014077,
+          "latency_ms": 7.584599999972852,
           "mrr": 0.5,
           "retrieved": [
             "irctc_terms_conditions.pdf p6",
@@ -1343,7 +1343,7 @@
         },
         {
           "id": "advance_reservation_period",
-          "latency_ms": 17.21959999849787,
+          "latency_ms": 12.141999999585096,
           "mrr": 1.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p4",
@@ -1369,7 +1369,7 @@
         },
         {
           "id": "eticket_cancel_counter",
-          "latency_ms": 13.410299998213304,
+          "latency_ms": 10.454900002514478,
           "mrr": 0.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -1395,7 +1395,7 @@
         },
         {
           "id": "cancel_problem_email",
-          "latency_ms": 12.776600000506733,
+          "latency_ms": 10.542300002271077,
           "mrr": 0.5,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -1421,7 +1421,7 @@
         },
         {
           "id": "tatkal_opening_time",
-          "latency_ms": 14.227600000594975,
+          "latency_ms": 10.128699999768287,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p2",
@@ -1447,7 +1447,7 @@
         },
         {
           "id": "tatkal_classes",
-          "latency_ms": 15.701000000262866,
+          "latency_ms": 10.025799998402363,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -1473,7 +1473,7 @@
         },
         {
           "id": "tatkal_charges",
-          "latency_ms": 9.947300000931136,
+          "latency_ms": 8.00820000222302,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p2",
@@ -1499,7 +1499,7 @@
         },
         {
           "id": "tatkal_sleeper_max",
-          "latency_ms": 17.394399998011068,
+          "latency_ms": 9.439500001462875,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p2",
@@ -1525,7 +1525,7 @@
         },
         {
           "id": "tatkal_refund",
-          "latency_ms": 29.70609999829321,
+          "latency_ms": 10.621199999150122,
           "mrr": 0.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p12",
@@ -1551,7 +1551,7 @@
         },
         {
           "id": "tatkal_concession",
-          "latency_ms": 18.684899998334004,
+          "latency_ms": 9.243099997547688,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -1577,7 +1577,7 @@
         },
         {
           "id": "tatkal_ladies_quota",
-          "latency_ms": 20.269099997676676,
+          "latency_ms": 10.464900002261857,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -1603,7 +1603,7 @@
         },
         {
           "id": "tatkal_max_passengers",
-          "latency_ms": 21.78740000090329,
+          "latency_ms": 13.742300001467811,
           "mrr": 1.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p7",
@@ -1629,7 +1629,7 @@
         },
         {
           "id": "cancel_more_48h",
-          "latency_ms": 21.204799999395618,
+          "latency_ms": 11.786499999288935,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -1655,7 +1655,7 @@
         },
         {
           "id": "cancel_12_to_4h",
-          "latency_ms": 20.781300001544878,
+          "latency_ms": 11.759400000300957,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -1681,7 +1681,7 @@
         },
         {
           "id": "cancel_48_to_12h",
-          "latency_ms": 13.210900000558468,
+          "latency_ms": 12.328599997999845,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -1707,7 +1707,7 @@
         },
         {
           "id": "waitlist_cancel_charge",
-          "latency_ms": 15.72380000288831,
+          "latency_ms": 10.414399999717716,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -1733,7 +1733,7 @@
         },
         {
           "id": "waitlist_after_chart",
-          "latency_ms": 22.736499999155058,
+          "latency_ms": 12.17499999984284,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -1759,7 +1759,7 @@
         },
         {
           "id": "train_late_3h",
-          "latency_ms": 26.958900001773145,
+          "latency_ms": 18.396900002699113,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p3",
@@ -1785,7 +1785,7 @@
         },
         {
           "id": "tdr_ac_failure",
-          "latency_ms": 15.312399998947512,
+          "latency_ms": 9.250400002201786,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p3",
@@ -1811,7 +1811,7 @@
         },
         {
           "id": "train_fully_cancelled",
-          "latency_ms": 18.247100000735372,
+          "latency_ms": 10.932299999694806,
           "mrr": 0.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p5",
@@ -1837,7 +1837,7 @@
         },
         {
           "id": "luggage_free_sleeper",
-          "latency_ms": 11.918799998966279,
+          "latency_ms": 9.184599999571219,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p5",
@@ -1863,7 +1863,7 @@
         },
         {
           "id": "luggage_excess_unbooked",
-          "latency_ms": 17.245399998500943,
+          "latency_ms": 9.795600002689753,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p5",
@@ -1889,7 +1889,7 @@
         },
         {
           "id": "luggage_suitcase_size",
-          "latency_ms": 19.107299998722738,
+          "latency_ms": 10.187399999267654,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p4",
@@ -1915,7 +1915,7 @@
         },
         {
           "id": "luggage_banned_items",
-          "latency_ms": 12.444200001482386,
+          "latency_ms": 9.870600002614083,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p4",
@@ -1941,7 +1941,7 @@
         },
         {
           "id": "luggage_bulky",
-          "latency_ms": 12.118700000428362,
+          "latency_ms": 10.029900000517955,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p4",
@@ -1967,7 +1967,7 @@
         },
         {
           "id": "pet_dog_classes",
-          "latency_ms": 12.842000000091502,
+          "latency_ms": 10.49320000311127,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p6",
@@ -1993,7 +1993,7 @@
         },
         {
           "id": "concession_cancer",
-          "latency_ms": 17.1660999985761,
+          "latency_ms": 10.960799998429138,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p2",
@@ -2019,7 +2019,7 @@
         },
         {
           "id": "concession_students_hometown",
-          "latency_ms": 17.054300002200762,
+          "latency_ms": 9.504200002993457,
           "mrr": 0.5,
           "retrieved": [
             "indian_railways_concession_rules.pdf p5",
@@ -2045,7 +2045,7 @@
         },
         {
           "id": "concession_min_distance",
-          "latency_ms": 16.41620000009425,
+          "latency_ms": 9.791700002097059,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p5",
@@ -2071,7 +2071,7 @@
         },
         {
           "id": "concession_premium_trains",
-          "latency_ms": 19.969100001617335,
+          "latency_ms": 12.056999999913387,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p5",
@@ -2097,7 +2097,7 @@
         },
         {
           "id": "season_ticket_distance",
-          "latency_ms": 13.57579999967129,
+          "latency_ms": 7.348999999521766,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p8",
@@ -2123,7 +2123,7 @@
         },
         {
           "id": "free_mst_students",
-          "latency_ms": 12.21369999984745,
+          "latency_ms": 8.748300002480391,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p9",
@@ -2149,7 +2149,7 @@
         },
         {
           "id": "duplicate_ticket_after_chart",
-          "latency_ms": 23.055699999531498,
+          "latency_ms": 11.34499999898253,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p12",
@@ -2175,7 +2175,7 @@
         },
         {
           "id": "duplicate_ticket_fir",
-          "latency_ms": 26.102200001332676,
+          "latency_ms": 12.365300000965362,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p22",
@@ -2201,7 +2201,7 @@
         },
         {
           "id": "ac_failure_refund",
-          "latency_ms": 31.2430999983917,
+          "latency_ms": 13.223199999629287,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p20",
@@ -2229,25 +2229,25 @@
     },
     "hybrid": {
       "summary": {
-        "latency_ms": 18.451264285907936,
-        "mrr": 0.8511904761904762,
+        "latency_ms": 10.928238095012992,
+        "mrr": 0.8531746031746033,
         "hit@1": 0.8095238095238095,
         "ndcg@1": 0.8095238095238095,
         "recall@1": 0.621031746031746,
-        "hit@3": 0.8571428571428571,
-        "ndcg@3": 0.622508953125938,
-        "recall@3": 0.759920634920635,
-        "hit@5": 0.9285714285714286,
-        "ndcg@5": 0.5969079584762301,
-        "recall@5": 0.8769841269841271,
+        "hit@3": 0.9047619047619048,
+        "ndcg@3": 0.63514517393492,
+        "recall@3": 0.7956349206349206,
+        "hit@5": 0.9047619047619048,
+        "ndcg@5": 0.5978684808432105,
+        "recall@5": 0.8452380952380952,
         "hit@7": 0.9523809523809523,
-        "ndcg@7": 0.5860410290565646,
-        "recall@7": 0.9087301587301587
+        "ndcg@7": 0.5888555369093714,
+        "recall@7": 0.9007936507936508
       },
       "per_question": [
         {
           "id": "eticket_id_proofs",
-          "latency_ms": 20.63600000110455,
+          "latency_ms": 10.671599997294834,
           "mrr": 1.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p6",
@@ -2273,7 +2273,7 @@
         },
         {
           "id": "eticket_digilocker",
-          "latency_ms": 23.302600002352847,
+          "latency_ms": 10.555000000749715,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p1",
@@ -2299,7 +2299,7 @@
         },
         {
           "id": "eticket_cancel_how",
-          "latency_ms": 22.686300002533244,
+          "latency_ms": 9.902199999487493,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -2325,7 +2325,7 @@
         },
         {
           "id": "eticket_partial_cancel",
-          "latency_ms": 16.685700000380166,
+          "latency_ms": 8.117800000036368,
           "mrr": 0.5,
           "retrieved": [
             "irctc_terms_conditions.pdf p6",
@@ -2333,8 +2333,8 @@
             "irctc_eticket_faq.pdf p2",
             "irctc_terms_conditions.pdf p5",
             "irctc_cancellation_refund_rules.pdf p2",
-            "indian_railways_concession_rules.pdf p16",
-            "irctc_terms_conditions.pdf p7"
+            "irctc_cancellation_refund_rules.pdf p2",
+            "irctc_cancellation_refund_rules.pdf p1"
           ],
           "hit@1": 0.0,
           "ndcg@1": 0.0,
@@ -2351,16 +2351,16 @@
         },
         {
           "id": "eticket_student_concession",
-          "latency_ms": 20.89710000291234,
+          "latency_ms": 9.568199999193894,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
             "irctc_eticket_faq.pdf p1",
             "irctc_eticket_faq.pdf p2",
-            "irctc_terms_conditions.pdf p2",
-            "irctc_cancellation_refund_rules.pdf p2",
             "irctc_terms_conditions.pdf p5",
-            "irctc_tatkal_faq.pdf p1"
+            "irctc_tatkal_faq.pdf p1",
+            "irctc_terms_conditions.pdf p1",
+            "irctc_terms_conditions.pdf p6"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -2369,24 +2369,24 @@
           "ndcg@3": 0.7039180890341347,
           "recall@3": 0.3333333333333333,
           "hit@5": 1.0,
-          "ndcg@5": 0.6548086577531307,
-          "recall@5": 0.6666666666666666,
+          "ndcg@5": 0.5087403079104241,
+          "recall@5": 0.3333333333333333,
           "hit@7": 1.0,
-          "ndcg@7": 0.5306972923267992,
+          "ndcg@7": 0.510227424721404,
           "recall@7": 0.6666666666666666
         },
         {
           "id": "eticket_break_journey",
-          "latency_ms": 18.80390000223997,
+          "latency_ms": 9.64919999751146,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
             "irctc_eticket_faq.pdf p1",
             "indian_railways_concession_rules.pdf p7",
+            "irctc_eticket_faq.pdf p2",
             "indian_railways_concession_rules.pdf p6",
             "indian_railways_concession_rules.pdf p7",
-            "indian_railways_concession_rules.pdf p6",
-            "irctc_terms_conditions.pdf p6"
+            "irctc_terms_conditions.pdf p4"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -2395,24 +2395,24 @@
           "ndcg@3": 0.46927872602275644,
           "recall@3": 0.5,
           "hit@5": 1.0,
-          "ndcg@5": 0.3391602052736161,
+          "ndcg@5": 0.48522855511632257,
           "recall@5": 0.5,
           "hit@7": 1.0,
-          "ndcg@7": 0.27487633291429087,
+          "ndcg@7": 0.3932591258696538,
           "recall@7": 0.5
         },
         {
           "id": "booking_quotas_online",
-          "latency_ms": 26.36519999941811,
-          "mrr": 0.25,
+          "latency_ms": 10.11339999968186,
+          "mrr": 0.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p3",
             "irctc_tatkal_faq.pdf p1",
-            "irctc_terms_conditions.pdf p5",
-            "irctc_terms_conditions.pdf p1",
             "irctc_terms_conditions.pdf p7",
-            "irctc_terms_conditions.pdf p2",
-            "irctc_eticket_faq.pdf p2"
+            "irctc_terms_conditions.pdf p3",
+            "irctc_eticket_faq.pdf p2",
+            "irctc_terms_conditions.pdf p4",
+            "irctc_terms_conditions.pdf p5"
           ],
           "hit@1": 0.0,
           "ndcg@1": 0.0,
@@ -2420,51 +2420,51 @@
           "hit@3": 0.0,
           "ndcg@3": 0.0,
           "recall@3": 0.0,
-          "hit@5": 1.0,
-          "ndcg@5": 0.20210734650054757,
-          "recall@5": 1.0,
-          "hit@7": 1.0,
-          "ndcg@7": 0.20210734650054757,
-          "recall@7": 1.0
+          "hit@5": 0.0,
+          "ndcg@5": 0.0,
+          "recall@5": 0.0,
+          "hit@7": 0.0,
+          "ndcg@7": 0.0,
+          "recall@7": 0.0
         },
         {
           "id": "booking_hours",
-          "latency_ms": 23.053899996739347,
-          "mrr": 0.25,
+          "latency_ms": 8.031999997911043,
+          "mrr": 0.5,
           "retrieved": [
-            "irctc_cancellation_refund_rules.pdf p4",
             "irctc_terms_conditions.pdf p6",
-            "irctc_tatkal_faq.pdf p1",
             "irctc_terms_conditions.pdf p4",
-            "indian_railways_concession_rules.pdf p11",
-            "irctc_terms_conditions.pdf p5",
-            "indian_railways_concession_rules.pdf p17"
+            "indian_railways_concession_rules.pdf p17",
+            "irctc_cancellation_refund_rules.pdf p4",
+            "irctc_eticket_faq.pdf p2",
+            "irctc_tatkal_faq.pdf p1",
+            "irctc_terms_conditions.pdf p4"
           ],
           "hit@1": 0.0,
           "ndcg@1": 0.0,
           "recall@1": 0.0,
-          "hit@3": 0.0,
-          "ndcg@3": 0.0,
-          "recall@3": 0.0,
+          "hit@3": 1.0,
+          "ndcg@3": 0.2960819109658652,
+          "recall@3": 1.0,
           "hit@5": 1.0,
-          "ndcg@5": 0.14606834984270645,
+          "ndcg@5": 0.21398626473452756,
           "recall@5": 1.0,
           "hit@7": 1.0,
-          "ndcg@7": 0.14606834984270645,
+          "ndcg@7": 0.32703966649239957,
           "recall@7": 1.0
         },
         {
           "id": "advance_reservation_period",
-          "latency_ms": 34.63650000048801,
+          "latency_ms": 12.90569999764557,
           "mrr": 1.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p4",
             "irctc_tatkal_faq.pdf p2",
             "indian_railways_luggage_rules.pdf p4",
+            "irctc_terms_conditions.pdf p7",
             "indian_railways_concession_rules.pdf p8",
-            "irctc_tatkal_faq.pdf p1",
-            "irctc_terms_conditions.pdf p4",
-            "irctc_terms_conditions.pdf p7"
+            "indian_railways_concession_rules.pdf p6",
+            "indian_railways_concession_rules.pdf p16"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -2476,21 +2476,21 @@
           "ndcg@5": 0.3391602052736161,
           "recall@5": 1.0,
           "hit@7": 1.0,
-          "ndcg@7": 0.4599715079731103,
+          "ndcg@7": 0.3391602052736161,
           "recall@7": 1.0
         },
         {
           "id": "eticket_cancel_counter",
-          "latency_ms": 17.95009999841568,
+          "latency_ms": 9.981599996535806,
           "mrr": 0.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
             "irctc_eticket_faq.pdf p2",
             "irctc_terms_conditions.pdf p6",
             "irctc_terms_conditions.pdf p6",
-            "irctc_terms_conditions.pdf p5",
-            "irctc_tatkal_faq.pdf p1",
-            "irctc_terms_conditions.pdf p9"
+            "irctc_cancellation_refund_rules.pdf p1",
+            "irctc_terms_conditions.pdf p7",
+            "irctc_terms_conditions.pdf p5"
           ],
           "hit@1": 0.0,
           "ndcg@1": 0.0,
@@ -2507,7 +2507,7 @@
         },
         {
           "id": "cancel_problem_email",
-          "latency_ms": 16.216500000155065,
+          "latency_ms": 11.266000001342036,
           "mrr": 0.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -2533,7 +2533,7 @@
         },
         {
           "id": "tatkal_opening_time",
-          "latency_ms": 17.025000001012813,
+          "latency_ms": 10.455999999976484,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p2",
@@ -2542,7 +2542,7 @@
             "irctc_tatkal_faq.pdf p1",
             "irctc_terms_conditions.pdf p1",
             "irctc_tatkal_faq.pdf p2",
-            "irctc_terms_conditions.pdf p4"
+            "irctc_terms_conditions.pdf p1"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -2554,12 +2554,12 @@
           "ndcg@5": 0.5087403079104241,
           "recall@5": 0.6666666666666666,
           "hit@7": 1.0,
-          "ndcg@7": 0.6018528690261676,
-          "recall@7": 1.0
+          "ndcg@7": 0.510227424721404,
+          "recall@7": 0.6666666666666666
         },
         {
           "id": "tatkal_classes",
-          "latency_ms": 14.675800000986783,
+          "latency_ms": 9.334900001704227,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -2585,7 +2585,7 @@
         },
         {
           "id": "tatkal_charges",
-          "latency_ms": 9.384299999510404,
+          "latency_ms": 8.15109999894048,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p2",
@@ -2611,16 +2611,16 @@
         },
         {
           "id": "tatkal_sleeper_max",
-          "latency_ms": 11.079599997174228,
+          "latency_ms": 10.594200000923593,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p2",
             "irctc_terms_conditions.pdf p7",
             "indian_railways_luggage_rules.pdf p1",
-            "irctc_terms_conditions.pdf p1",
-            "indian_railways_concession_rules.pdf p10",
+            "indian_railways_luggage_rules.pdf p5",
             "irctc_tatkal_faq.pdf p1",
-            "indian_railways_luggage_rules.pdf p5"
+            "irctc_terms_conditions.pdf p1",
+            "indian_railways_concession_rules.pdf p10"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -2637,16 +2637,16 @@
         },
         {
           "id": "tatkal_refund",
-          "latency_ms": 15.268099999957485,
+          "latency_ms": 10.32130000021425,
           "mrr": 0.5,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
             "irctc_tatkal_faq.pdf p2",
             "indian_railways_concession_rules.pdf p12",
             "irctc_terms_conditions.pdf p7",
+            "indian_railways_concession_rules.pdf p18",
             "irctc_cancellation_refund_rules.pdf p1",
-            "irctc_tatkal_faq.pdf p1",
-            "indian_railways_concession_rules.pdf p18"
+            "irctc_cancellation_refund_rules.pdf p1"
           ],
           "hit@1": 0.0,
           "ndcg@1": 0.0,
@@ -2663,7 +2663,7 @@
         },
         {
           "id": "tatkal_concession",
-          "latency_ms": 15.519799999310635,
+          "latency_ms": 7.533599997259444,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -2689,7 +2689,7 @@
         },
         {
           "id": "tatkal_ladies_quota",
-          "latency_ms": 12.413399999786634,
+          "latency_ms": 9.725200001412304,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -2715,7 +2715,7 @@
         },
         {
           "id": "tatkal_max_passengers",
-          "latency_ms": 13.642100002471125,
+          "latency_ms": 11.581899998418521,
           "mrr": 1.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p7",
@@ -2741,7 +2741,7 @@
         },
         {
           "id": "cancel_more_48h",
-          "latency_ms": 18.28380000006291,
+          "latency_ms": 13.519000000087544,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -2767,7 +2767,7 @@
         },
         {
           "id": "cancel_12_to_4h",
-          "latency_ms": 17.730799998389557,
+          "latency_ms": 13.661900000442984,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -2776,7 +2776,7 @@
             "irctc_cancellation_refund_rules.pdf p1",
             "indian_railways_concession_rules.pdf p16",
             "indian_railways_concession_rules.pdf p16",
-            "irctc_tatkal_faq.pdf p1"
+            "indian_railways_concession_rules.pdf p15"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -2793,7 +2793,7 @@
         },
         {
           "id": "cancel_48_to_12h",
-          "latency_ms": 18.798600001900923,
+          "latency_ms": 13.158900001144502,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -2819,16 +2819,16 @@
         },
         {
           "id": "waitlist_cancel_charge",
-          "latency_ms": 25.16269999978249,
+          "latency_ms": 10.567799999989802,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
             "indian_railways_concession_rules.pdf p16",
             "indian_railways_concession_rules.pdf p15",
+            "indian_railways_concession_rules.pdf p16",
             "indian_railways_concession_rules.pdf p17",
             "indian_railways_concession_rules.pdf p15",
-            "irctc_tatkal_faq.pdf p2",
-            "irctc_cancellation_refund_rules.pdf p1"
+            "irctc_tatkal_faq.pdf p2"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -2840,12 +2840,12 @@
           "ndcg@5": 0.3903800499921017,
           "recall@5": 1.0,
           "hit@7": 1.0,
-          "ndcg@7": 0.5205067333228022,
+          "ndcg@7": 0.3903800499921017,
           "recall@7": 1.0
         },
         {
           "id": "waitlist_after_chart",
-          "latency_ms": 25.519899998471374,
+          "latency_ms": 14.106600003287895,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -2871,7 +2871,7 @@
         },
         {
           "id": "train_late_3h",
-          "latency_ms": 39.17890000229818,
+          "latency_ms": 22.852599999168888,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p3",
@@ -2880,7 +2880,7 @@
             "indian_railways_concession_rules.pdf p16",
             "indian_railways_concession_rules.pdf p16",
             "irctc_eticket_faq.pdf p2",
-            "indian_railways_concession_rules.pdf p15"
+            "indian_railways_concession_rules.pdf p12"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -2897,7 +2897,7 @@
         },
         {
           "id": "tdr_ac_failure",
-          "latency_ms": 22.146299997984897,
+          "latency_ms": 13.20579999810434,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p3",
@@ -2905,8 +2905,8 @@
             "irctc_cancellation_refund_rules.pdf p3",
             "indian_railways_concession_rules.pdf p26",
             "irctc_cancellation_refund_rules.pdf p1",
-            "irctc_cancellation_refund_rules.pdf p2",
-            "indian_railways_luggage_rules.pdf p5"
+            "indian_railways_concession_rules.pdf p20",
+            "irctc_cancellation_refund_rules.pdf p2"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -2923,16 +2923,16 @@
         },
         {
           "id": "train_fully_cancelled",
-          "latency_ms": 20.334699998784345,
+          "latency_ms": 13.91420000072685,
           "mrr": 0.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
             "indian_railways_concession_rules.pdf p19",
             "irctc_terms_conditions.pdf p6",
             "indian_railways_concession_rules.pdf p12",
-            "irctc_terms_conditions.pdf p5",
-            "irctc_tatkal_faq.pdf p1",
-            "irctc_cancellation_refund_rules.pdf p1"
+            "indian_railways_concession_rules.pdf p21",
+            "irctc_eticket_faq.pdf p2",
+            "irctc_cancellation_refund_rules.pdf p2"
           ],
           "hit@1": 0.0,
           "ndcg@1": 0.0,
@@ -2943,13 +2943,13 @@
           "hit@5": 0.0,
           "ndcg@5": 0.0,
           "recall@5": 0.0,
-          "hit@7": 0.0,
-          "ndcg@7": 0.0,
-          "recall@7": 0.0
+          "hit@7": 1.0,
+          "ndcg@7": 0.11305340175787204,
+          "recall@7": 1.0
         },
         {
           "id": "luggage_free_sleeper",
-          "latency_ms": 13.255099998787045,
+          "latency_ms": 10.530899999139365,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p5",
@@ -2957,8 +2957,8 @@
             "indian_railways_luggage_rules.pdf p5",
             "indian_railways_luggage_rules.pdf p4",
             "indian_railways_luggage_rules.pdf p6",
-            "irctc_tatkal_faq.pdf p1",
-            "irctc_eticket_faq.pdf p1"
+            "indian_railways_concession_rules.pdf p9",
+            "indian_railways_luggage_rules.pdf p4"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -2970,12 +2970,12 @@
           "ndcg@5": 0.8687949224876582,
           "recall@5": 1.0,
           "hit@7": 1.0,
-          "ndcg@7": 0.7751482523375255,
+          "ndcg@7": 0.8760157235037966,
           "recall@7": 1.0
         },
         {
           "id": "luggage_excess_unbooked",
-          "latency_ms": 21.478699996805517,
+          "latency_ms": 10.53650000176276,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p5",
@@ -3001,7 +3001,7 @@
         },
         {
           "id": "luggage_suitcase_size",
-          "latency_ms": 14.581499999621883,
+          "latency_ms": 9.397999998327577,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p4",
@@ -3010,7 +3010,7 @@
             "indian_railways_luggage_rules.pdf p4",
             "indian_railways_concession_rules.pdf p17",
             "indian_railways_concession_rules.pdf p6",
-            "irctc_tatkal_faq.pdf p1"
+            "indian_railways_concession_rules.pdf p5"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3027,7 +3027,7 @@
         },
         {
           "id": "luggage_banned_items",
-          "latency_ms": 12.603800001670606,
+          "latency_ms": 9.12120000066352,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p4",
@@ -3053,7 +3053,7 @@
         },
         {
           "id": "luggage_bulky",
-          "latency_ms": 14.056599997275043,
+          "latency_ms": 8.921500000724336,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p4",
@@ -3079,7 +3079,7 @@
         },
         {
           "id": "pet_dog_classes",
-          "latency_ms": 21.018700001150137,
+          "latency_ms": 9.434999999939464,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p6",
@@ -3088,7 +3088,7 @@
             "indian_railways_concession_rules.pdf p5",
             "indian_railways_luggage_rules.pdf p5",
             "indian_railways_concession_rules.pdf p2",
-            "irctc_terms_conditions.pdf p6"
+            "indian_railways_concession_rules.pdf p2"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3105,7 +3105,7 @@
         },
         {
           "id": "concession_cancer",
-          "latency_ms": 17.815200000768527,
+          "latency_ms": 9.067800001503201,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p2",
@@ -3131,15 +3131,15 @@
         },
         {
           "id": "concession_students_hometown",
-          "latency_ms": 11.379000003216788,
+          "latency_ms": 10.038100001111161,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p3",
             "indian_railways_concession_rules.pdf p5",
             "indian_railways_concession_rules.pdf p4",
             "indian_railways_concession_rules.pdf p5",
-            "indian_railways_concession_rules.pdf p1",
             "indian_railways_concession_rules.pdf p5",
+            "indian_railways_concession_rules.pdf p9",
             "irctc_tatkal_faq.pdf p1"
           ],
           "hit@1": 1.0,
@@ -3157,16 +3157,16 @@
         },
         {
           "id": "concession_min_distance",
-          "latency_ms": 12.379299998428905,
+          "latency_ms": 9.10469999871566,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p5",
             "indian_railways_luggage_rules.pdf p1",
+            "indian_railways_concession_rules.pdf p8",
             "indian_railways_concession_rules.pdf p15",
             "indian_railways_luggage_rules.pdf p1",
             "irctc_terms_conditions.pdf p4",
-            "indian_railways_concession_rules.pdf p6",
-            "indian_railways_concession_rules.pdf p8"
+            "indian_railways_concession_rules.pdf p6"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3183,7 +3183,7 @@
         },
         {
           "id": "concession_premium_trains",
-          "latency_ms": 18.010100000537932,
+          "latency_ms": 12.110100000427337,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p5",
@@ -3209,7 +3209,7 @@
         },
         {
           "id": "season_ticket_distance",
-          "latency_ms": 18.490000002202578,
+          "latency_ms": 8.474500002193963,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p8",
@@ -3235,15 +3235,15 @@
         },
         {
           "id": "free_mst_students",
-          "latency_ms": 14.156799999909708,
+          "latency_ms": 9.070000000065193,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p9",
             "indian_railways_concession_rules.pdf p9",
             "indian_railways_concession_rules.pdf p8",
             "indian_railways_concession_rules.pdf p8",
+            "indian_railways_concession_rules.pdf p9",
             "indian_railways_concession_rules.pdf p8",
-            "indian_railways_concession_rules.pdf p5",
             "indian_railways_concession_rules.pdf p5"
           ],
           "hit@1": 1.0,
@@ -3253,15 +3253,15 @@
           "ndcg@3": 0.7653606369886217,
           "recall@3": 1.0,
           "hit@5": 1.0,
-          "ndcg@5": 0.6366824387328317,
+          "ndcg@5": 0.787702056960637,
           "recall@5": 1.0,
           "hit@7": 1.0,
-          "ndcg@7": 0.6366824387328317,
+          "ndcg@7": 0.787702056960637,
           "recall@7": 1.0
         },
         {
           "id": "duplicate_ticket_after_chart",
-          "latency_ms": 17.313200001808582,
+          "latency_ms": 13.381500000832602,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p12",
@@ -3287,7 +3287,7 @@
         },
         {
           "id": "duplicate_ticket_fir",
-          "latency_ms": 15.157699999690522,
+          "latency_ms": 13.002699997741729,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p22",
@@ -3313,53 +3313,53 @@
         },
         {
           "id": "ac_failure_refund",
-          "latency_ms": 15.859800001635449,
-          "mrr": 0.25,
+          "latency_ms": 13.34579999820562,
+          "mrr": 0.3333333333333333,
           "retrieved": [
             "indian_railways_concession_rules.pdf p22",
             "indian_railways_concession_rules.pdf p8",
-            "irctc_eticket_faq.pdf p2",
             "indian_railways_concession_rules.pdf p20",
+            "irctc_eticket_faq.pdf p2",
+            "irctc_cancellation_refund_rules.pdf p1",
             "irctc_tatkal_faq.pdf p1",
-            "indian_railways_luggage_rules.pdf p6",
-            "indian_railways_luggage_rules.pdf p2"
+            "indian_railways_luggage_rules.pdf p6"
           ],
           "hit@1": 0.0,
           "ndcg@1": 0.0,
           "recall@1": 0.0,
-          "hit@3": 0.0,
-          "ndcg@3": 0.0,
-          "recall@3": 0.0,
+          "hit@3": 1.0,
+          "ndcg@3": 0.23463936301137822,
+          "recall@3": 0.5,
           "hit@5": 1.0,
-          "ndcg@5": 0.14606834984270645,
+          "ndcg@5": 0.16958010263680806,
           "recall@5": 0.5,
           "hit@7": 1.0,
-          "ndcg@7": 0.11838279295536291,
+          "ndcg@7": 0.13743816645714543,
           "recall@7": 0.5
         }
       ]
     },
     "hybrid+rerank": {
       "summary": {
-        "latency_ms": 626.5933785712799,
+        "latency_ms": 593.3276571426437,
         "mrr": 0.9365079365079365,
         "hit@1": 0.9047619047619048,
         "ndcg@1": 0.9047619047619048,
         "recall@1": 0.6924603174603174,
         "hit@3": 0.9761904761904762,
-        "ndcg@3": 0.7062728312360327,
+        "ndcg@3": 0.7118594827363036,
         "recall@3": 0.9305555555555556,
         "hit@5": 0.9761904761904762,
-        "ndcg@5": 0.6520570001732643,
+        "ndcg@5": 0.6453719494738726,
         "recall@5": 0.9305555555555556,
         "hit@7": 1.0,
-        "ndcg@7": 0.6474444607937404,
+        "ndcg@7": 0.6469657411920724,
         "recall@7": 0.9702380952380952
       },
       "per_question": [
         {
           "id": "eticket_id_proofs",
-          "latency_ms": 878.2745999997132,
+          "latency_ms": 723.1131000007736,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -3385,7 +3385,7 @@
         },
         {
           "id": "eticket_digilocker",
-          "latency_ms": 862.4524000006204,
+          "latency_ms": 717.164399997273,
           "mrr": 1.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p3",
@@ -3411,16 +3411,16 @@
         },
         {
           "id": "eticket_cancel_how",
-          "latency_ms": 930.4990999989968,
+          "latency_ms": 728.2645000013872,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
             "irctc_terms_conditions.pdf p6",
             "irctc_terms_conditions.pdf p5",
             "irctc_cancellation_refund_rules.pdf p1",
+            "irctc_cancellation_refund_rules.pdf p2",
             "irctc_eticket_faq.pdf p2",
-            "irctc_eticket_faq.pdf p1",
-            "irctc_cancellation_refund_rules.pdf p1"
+            "irctc_eticket_faq.pdf p1"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3429,23 +3429,23 @@
           "ndcg@3": 0.7653606369886217,
           "recall@3": 1.0,
           "hit@5": 1.0,
-          "ndcg@5": 0.6843515475204855,
+          "ndcg@5": 0.5531464700081437,
           "recall@5": 1.0,
           "hit@7": 1.0,
-          "ndcg@7": 0.5546406709327603,
+          "ndcg@7": 0.546216915252498,
           "recall@7": 1.0
         },
         {
           "id": "eticket_partial_cancel",
-          "latency_ms": 722.4429999987478,
+          "latency_ms": 533.4408000016992,
           "mrr": 0.5,
           "retrieved": [
             "irctc_terms_conditions.pdf p6",
             "irctc_eticket_faq.pdf p2",
             "irctc_eticket_faq.pdf p2",
             "irctc_eticket_faq.pdf p1",
-            "irctc_cancellation_refund_rules.pdf p2",
             "irctc_terms_conditions.pdf p5",
+            "irctc_cancellation_refund_rules.pdf p2",
             "irctc_cancellation_refund_rules.pdf p2"
           ],
           "hit@1": 0.0,
@@ -3463,16 +3463,16 @@
         },
         {
           "id": "eticket_student_concession",
-          "latency_ms": 919.1356999981508,
+          "latency_ms": 684.851099998923,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
             "irctc_eticket_faq.pdf p1",
             "irctc_terms_conditions.pdf p2",
             "irctc_terms_conditions.pdf p6",
-            "irctc_terms_conditions.pdf p6",
             "indian_railways_concession_rules.pdf p5",
-            "irctc_terms_conditions.pdf p1"
+            "irctc_terms_conditions.pdf p1",
+            "irctc_eticket_faq.pdf p2"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3484,21 +3484,21 @@
           "ndcg@5": 0.5087403079104241,
           "recall@5": 0.6666666666666666,
           "hit@7": 1.0,
-          "ndcg@7": 0.5039399436761999,
+          "ndcg@7": 0.6018528690261676,
           "recall@7": 1.0
         },
         {
           "id": "eticket_break_journey",
-          "latency_ms": 941.9856999993499,
+          "latency_ms": 776.970100003382,
           "mrr": 1.0,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
             "irctc_eticket_faq.pdf p1",
             "indian_railways_concession_rules.pdf p7",
+            "indian_railways_concession_rules.pdf p5",
             "indian_railways_concession_rules.pdf p6",
-            "indian_railways_concession_rules.pdf p7",
-            "indian_railways_concession_rules.pdf p6",
-            "indian_railways_concession_rules.pdf p6"
+            "irctc_terms_conditions.pdf p4",
+            "indian_railways_concession_rules.pdf p7"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3515,7 +3515,7 @@
         },
         {
           "id": "booking_quotas_online",
-          "latency_ms": 637.8746999980649,
+          "latency_ms": 586.6607999996631,
           "mrr": 1.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p1",
@@ -3524,7 +3524,7 @@
             "irctc_terms_conditions.pdf p3",
             "irctc_terms_conditions.pdf p7",
             "irctc_terms_conditions.pdf p4",
-            "irctc_eticket_faq.pdf p2"
+            "irctc_terms_conditions.pdf p3"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3541,16 +3541,42 @@
         },
         {
           "id": "booking_hours",
-          "latency_ms": 569.1295999968133,
+          "latency_ms": 577.3523999996542,
           "mrr": 1.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p4",
-            "irctc_cancellation_refund_rules.pdf p1",
+            "irctc_terms_conditions.pdf p1",
             "irctc_terms_conditions.pdf p4",
+            "irctc_terms_conditions.pdf p4",
+            "irctc_cancellation_refund_rules.pdf p1",
             "irctc_terms_conditions.pdf p6",
+            "indian_railways_concession_rules.pdf p17"
+          ],
+          "hit@1": 1.0,
+          "ndcg@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "ndcg@3": 0.7039180890341347,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6548086577531307,
+          "recall@5": 1.0,
+          "hit@7": 1.0,
+          "ndcg@7": 0.6548086577531307,
+          "recall@7": 1.0
+        },
+        {
+          "id": "advance_reservation_period",
+          "latency_ms": 767.9387999996834,
+          "mrr": 1.0,
+          "retrieved": [
+            "irctc_terms_conditions.pdf p4",
+            "irctc_tatkal_faq.pdf p2",
+            "irctc_terms_conditions.pdf p4",
+            "irctc_terms_conditions.pdf p7",
             "indian_railways_concession_rules.pdf p17",
-            "irctc_cancellation_refund_rules.pdf p4",
-            "indian_railways_concession_rules.pdf p11"
+            "indian_railways_concession_rules.pdf p8",
+            "irctc_terms_conditions.pdf p1"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3566,34 +3592,8 @@
           "recall@7": 1.0
         },
         {
-          "id": "advance_reservation_period",
-          "latency_ms": 659.5302999994601,
-          "mrr": 1.0,
-          "retrieved": [
-            "irctc_terms_conditions.pdf p4",
-            "irctc_tatkal_faq.pdf p2",
-            "irctc_terms_conditions.pdf p7",
-            "irctc_terms_conditions.pdf p4",
-            "indian_railways_concession_rules.pdf p17",
-            "indian_railways_concession_rules.pdf p8",
-            "indian_railways_concession_rules.pdf p11"
-          ],
-          "hit@1": 1.0,
-          "ndcg@1": 1.0,
-          "recall@1": 1.0,
-          "hit@3": 1.0,
-          "ndcg@3": 0.46927872602275644,
-          "recall@3": 1.0,
-          "hit@5": 1.0,
-          "ndcg@5": 0.48522855511632257,
-          "recall@5": 1.0,
-          "hit@7": 1.0,
-          "ndcg@7": 0.48522855511632257,
-          "recall@7": 1.0
-        },
-        {
           "id": "eticket_cancel_counter",
-          "latency_ms": 527.9104999972333,
+          "latency_ms": 687.3352999973577,
           "mrr": 0.5,
           "retrieved": [
             "irctc_eticket_faq.pdf p2",
@@ -3619,7 +3619,7 @@
         },
         {
           "id": "cancel_problem_email",
-          "latency_ms": 446.7390999998315,
+          "latency_ms": 587.1902999970189,
           "mrr": 0.3333333333333333,
           "retrieved": [
             "irctc_terms_conditions.pdf p6",
@@ -3627,8 +3627,8 @@
             "irctc_terms_conditions.pdf p5",
             "irctc_cancellation_refund_rules.pdf p1",
             "irctc_terms_conditions.pdf p2",
-            "irctc_cancellation_refund_rules.pdf p2",
-            "irctc_terms_conditions.pdf p6"
+            "irctc_terms_conditions.pdf p6",
+            "irctc_cancellation_refund_rules.pdf p2"
           ],
           "hit@1": 0.0,
           "ndcg@1": 0.0,
@@ -3645,7 +3645,7 @@
         },
         {
           "id": "tatkal_opening_time",
-          "latency_ms": 616.6321000018797,
+          "latency_ms": 745.6904999999097,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p2",
@@ -3671,7 +3671,7 @@
         },
         {
           "id": "tatkal_classes",
-          "latency_ms": 551.8378999986453,
+          "latency_ms": 747.7251999989676,
           "mrr": 1.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p1",
@@ -3697,7 +3697,7 @@
         },
         {
           "id": "tatkal_charges",
-          "latency_ms": 587.0624000017415,
+          "latency_ms": 684.031299999333,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -3723,16 +3723,16 @@
         },
         {
           "id": "tatkal_sleeper_max",
-          "latency_ms": 482.8858000000764,
+          "latency_ms": 517.5232000001415,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p2",
             "indian_railways_luggage_rules.pdf p5",
             "irctc_tatkal_faq.pdf p1",
-            "irctc_terms_conditions.pdf p7",
             "indian_railways_luggage_rules.pdf p1",
+            "irctc_terms_conditions.pdf p7",
             "irctc_terms_conditions.pdf p1",
-            "indian_railways_concession_rules.pdf p15"
+            "irctc_terms_conditions.pdf p1"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3749,16 +3749,16 @@
         },
         {
           "id": "tatkal_refund",
-          "latency_ms": 417.99639999953797,
+          "latency_ms": 539.3339000002015,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p2",
             "irctc_terms_conditions.pdf p7",
             "indian_railways_concession_rules.pdf p12",
             "indian_railways_concession_rules.pdf p18",
+            "indian_railways_concession_rules.pdf p16",
             "irctc_eticket_faq.pdf p2",
-            "irctc_cancellation_refund_rules.pdf p1",
-            "irctc_terms_conditions.pdf p6"
+            "irctc_cancellation_refund_rules.pdf p1"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3775,7 +3775,7 @@
         },
         {
           "id": "tatkal_concession",
-          "latency_ms": 599.8357999997097,
+          "latency_ms": 613.7702999985777,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -3801,7 +3801,7 @@
         },
         {
           "id": "tatkal_ladies_quota",
-          "latency_ms": 466.29029999894556,
+          "latency_ms": 539.4182999989425,
           "mrr": 1.0,
           "retrieved": [
             "irctc_tatkal_faq.pdf p1",
@@ -3827,7 +3827,7 @@
         },
         {
           "id": "tatkal_max_passengers",
-          "latency_ms": 549.7950999997556,
+          "latency_ms": 594.7718000024906,
           "mrr": 1.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p7",
@@ -3836,7 +3836,7 @@
             "irctc_terms_conditions.pdf p7",
             "irctc_tatkal_faq.pdf p2",
             "irctc_terms_conditions.pdf p1",
-            "irctc_tatkal_faq.pdf p1"
+            "irctc_terms_conditions.pdf p2"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3853,7 +3853,7 @@
         },
         {
           "id": "cancel_more_48h",
-          "latency_ms": 423.6763000008068,
+          "latency_ms": 526.8995000005816,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -3861,8 +3861,8 @@
             "indian_railways_concession_rules.pdf p15",
             "irctc_cancellation_refund_rules.pdf p2",
             "indian_railways_luggage_rules.pdf p2",
-            "irctc_cancellation_refund_rules.pdf p1",
-            "indian_railways_concession_rules.pdf p15"
+            "indian_railways_concession_rules.pdf p11",
+            "irctc_cancellation_refund_rules.pdf p1"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3874,12 +3874,12 @@
           "ndcg@5": 0.7227265726449519,
           "recall@5": 1.0,
           "hit@7": 1.0,
-          "ndcg@7": 0.7752805260144073,
+          "ndcg@7": 0.6773676006644395,
           "recall@7": 1.0
         },
         {
           "id": "cancel_12_to_4h",
-          "latency_ms": 498.60569999873405,
+          "latency_ms": 571.9499000006181,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -3887,8 +3887,8 @@
             "indian_railways_concession_rules.pdf p15",
             "indian_railways_concession_rules.pdf p15",
             "indian_railways_luggage_rules.pdf p2",
-            "irctc_cancellation_refund_rules.pdf p1",
-            "indian_railways_concession_rules.pdf p16"
+            "indian_railways_concession_rules.pdf p11",
+            "irctc_cancellation_refund_rules.pdf p1"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3900,12 +3900,12 @@
           "ndcg@5": 0.6366824387328317,
           "recall@5": 1.0,
           "hit@7": 1.0,
-          "ndcg@7": 0.7757386182436072,
+          "ndcg@7": 0.7668091220635322,
           "recall@7": 1.0
         },
         {
           "id": "cancel_48_to_12h",
-          "latency_ms": 402.07270000246353,
+          "latency_ms": 519.5020999999542,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -3931,16 +3931,16 @@
         },
         {
           "id": "waitlist_cancel_charge",
-          "latency_ms": 430.83689999912167,
+          "latency_ms": 531.3435999996727,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
+            "irctc_cancellation_refund_rules.pdf p2",
+            "indian_railways_concession_rules.pdf p16",
             "indian_railways_concession_rules.pdf p16",
             "irctc_cancellation_refund_rules.pdf p2",
             "indian_railways_concession_rules.pdf p16",
-            "irctc_cancellation_refund_rules.pdf p1",
-            "irctc_tatkal_faq.pdf p2",
-            "indian_railways_concession_rules.pdf p15"
+            "indian_railways_concession_rules.pdf p16"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -3949,15 +3949,15 @@
           "ndcg@3": 0.46927872602275644,
           "recall@3": 1.0,
           "hit@5": 1.0,
-          "ndcg@5": 0.5413996682199069,
+          "ndcg@5": 0.3903800499921017,
           "recall@5": 1.0,
           "hit@7": 1.0,
-          "ndcg@7": 0.5413996682199069,
+          "ndcg@7": 0.3903800499921017,
           "recall@7": 1.0
         },
         {
           "id": "waitlist_after_chart",
-          "latency_ms": 402.12959999917075,
+          "latency_ms": 520.3188999985287,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p1",
@@ -3983,7 +3983,7 @@
         },
         {
           "id": "train_late_3h",
-          "latency_ms": 769.9095000025409,
+          "latency_ms": 654.6635000013339,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p3",
@@ -4009,7 +4009,7 @@
         },
         {
           "id": "tdr_ac_failure",
-          "latency_ms": 654.3028999985836,
+          "latency_ms": 530.573000000004,
           "mrr": 1.0,
           "retrieved": [
             "irctc_cancellation_refund_rules.pdf p3",
@@ -4017,8 +4017,8 @@
             "irctc_cancellation_refund_rules.pdf p1",
             "irctc_cancellation_refund_rules.pdf p4",
             "irctc_cancellation_refund_rules.pdf p3",
-            "indian_railways_concession_rules.pdf p26",
-            "indian_railways_concession_rules.pdf p22"
+            "irctc_cancellation_refund_rules.pdf p2",
+            "indian_railways_concession_rules.pdf p26"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -4035,16 +4035,16 @@
         },
         {
           "id": "train_fully_cancelled",
-          "latency_ms": 689.6163000019442,
+          "latency_ms": 544.1620999990846,
           "mrr": 0.0,
           "retrieved": [
             "irctc_terms_conditions.pdf p6",
             "irctc_eticket_faq.pdf p2",
             "irctc_cancellation_refund_rules.pdf p1",
-            "indian_railways_concession_rules.pdf p15",
             "indian_railways_concession_rules.pdf p19",
-            "irctc_eticket_faq.pdf p2",
-            "irctc_cancellation_refund_rules.pdf p2"
+            "indian_railways_concession_rules.pdf p15",
+            "irctc_cancellation_refund_rules.pdf p2",
+            "irctc_cancellation_refund_rules.pdf p1"
           ],
           "hit@1": 0.0,
           "ndcg@1": 0.0,
@@ -4056,12 +4056,12 @@
           "ndcg@5": 0.0,
           "recall@5": 0.0,
           "hit@7": 1.0,
-          "ndcg@7": 0.11305340175787204,
+          "ndcg@7": 0.1208113026994942,
           "recall@7": 1.0
         },
         {
           "id": "luggage_free_sleeper",
-          "latency_ms": 719.6691000026476,
+          "latency_ms": 577.9411000003165,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p5",
@@ -4070,7 +4070,7 @@
             "indian_railways_luggage_rules.pdf p4",
             "indian_railways_luggage_rules.pdf p5",
             "indian_railways_luggage_rules.pdf p1",
-            "indian_railways_concession_rules.pdf p9"
+            "indian_railways_concession_rules.pdf p5"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,
@@ -4087,7 +4087,7 @@
         },
         {
           "id": "luggage_excess_unbooked",
-          "latency_ms": 771.568500000285,
+          "latency_ms": 538.8877999976103,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p5",
@@ -4095,7 +4095,7 @@
             "indian_railways_luggage_rules.pdf p4",
             "indian_railways_concession_rules.pdf p21",
             "indian_railways_luggage_rules.pdf p4",
-            "indian_railways_luggage_rules.pdf p4",
+            "indian_railways_concession_rules.pdf p22",
             "indian_railways_luggage_rules.pdf p4"
           ],
           "hit@1": 1.0,
@@ -4113,7 +4113,7 @@
         },
         {
           "id": "luggage_suitcase_size",
-          "latency_ms": 536.6761999976006,
+          "latency_ms": 510.1390000018,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p4",
@@ -4139,7 +4139,7 @@
         },
         {
           "id": "luggage_banned_items",
-          "latency_ms": 637.2727999987546,
+          "latency_ms": 558.1793999990623,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p4",
@@ -4165,7 +4165,7 @@
         },
         {
           "id": "luggage_bulky",
-          "latency_ms": 581.624099999317,
+          "latency_ms": 563.8149000005797,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p4",
@@ -4191,7 +4191,7 @@
         },
         {
           "id": "pet_dog_classes",
-          "latency_ms": 572.5926000013715,
+          "latency_ms": 533.7828999981866,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_luggage_rules.pdf p6",
@@ -4217,15 +4217,15 @@
         },
         {
           "id": "concession_cancer",
-          "latency_ms": 612.1495000006689,
+          "latency_ms": 524.2676999987452,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p2",
             "indian_railways_concession_rules.pdf p5",
+            "indian_railways_concession_rules.pdf p5",
             "indian_railways_concession_rules.pdf p3",
             "indian_railways_concession_rules.pdf p2",
             "indian_railways_concession_rules.pdf p2",
-            "indian_railways_concession_rules.pdf p5",
             "indian_railways_concession_rules.pdf p5"
           ],
           "hit@1": 1.0,
@@ -4235,23 +4235,23 @@
           "ndcg@3": 0.46927872602275644,
           "recall@3": 1.0,
           "hit@5": 1.0,
-          "ndcg@5": 0.7095272044910244,
+          "ndcg@5": 0.5413996682199069,
           "recall@5": 1.0,
           "hit@7": 1.0,
-          "ndcg@7": 0.7095272044910244,
+          "ndcg@7": 0.6804558477306826,
           "recall@7": 1.0
         },
         {
           "id": "concession_students_hometown",
-          "latency_ms": 724.6579000020574,
+          "latency_ms": 559.1837000029045,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p3",
             "indian_railways_concession_rules.pdf p5",
             "indian_railways_concession_rules.pdf p5",
             "indian_railways_concession_rules.pdf p5",
-            "indian_railways_concession_rules.pdf p5",
             "indian_railways_concession_rules.pdf p1",
+            "indian_railways_concession_rules.pdf p5",
             "irctc_terms_conditions.pdf p1"
           ],
           "hit@1": 1.0,
@@ -4269,7 +4269,7 @@
         },
         {
           "id": "concession_min_distance",
-          "latency_ms": 684.1128000014578,
+          "latency_ms": 495.5197000017506,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p5",
@@ -4295,12 +4295,12 @@
         },
         {
           "id": "concession_premium_trains",
-          "latency_ms": 640.3544999993755,
+          "latency_ms": 551.7316999976174,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p5",
-            "indian_railways_concession_rules.pdf p22",
             "indian_railways_concession_rules.pdf p6",
+            "indian_railways_concession_rules.pdf p22",
             "indian_railways_concession_rules.pdf p5",
             "indian_railways_concession_rules.pdf p5",
             "indian_railways_concession_rules.pdf p5",
@@ -4321,7 +4321,7 @@
         },
         {
           "id": "season_ticket_distance",
-          "latency_ms": 580.8099999994738,
+          "latency_ms": 507.38559999808786,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p8",
@@ -4347,7 +4347,7 @@
         },
         {
           "id": "free_mst_students",
-          "latency_ms": 530.6676000000152,
+          "latency_ms": 530.2525999977661,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p9",
@@ -4373,7 +4373,7 @@
         },
         {
           "id": "duplicate_ticket_after_chart",
-          "latency_ms": 658.4474999981467,
+          "latency_ms": 481.83609999978216,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p21",
@@ -4399,7 +4399,7 @@
         },
         {
           "id": "duplicate_ticket_fir",
-          "latency_ms": 580.4803999999422,
+          "latency_ms": 581.3597000014852,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p22",
@@ -4425,16 +4425,16 @@
         },
         {
           "id": "ac_failure_refund",
-          "latency_ms": 846.3780000020051,
+          "latency_ms": 653.5210000001825,
           "mrr": 1.0,
           "retrieved": [
             "indian_railways_concession_rules.pdf p20",
             "indian_railways_concession_rules.pdf p22",
             "indian_railways_concession_rules.pdf p8",
             "indian_railways_concession_rules.pdf p5",
+            "indian_railways_luggage_rules.pdf p5",
             "indian_railways_luggage_rules.pdf p2",
-            "indian_railways_concession_rules.pdf p10",
-            "irctc_tatkal_faq.pdf p2"
+            "indian_railways_concession_rules.pdf p10"
           ],
           "hit@1": 1.0,
           "ndcg@1": 1.0,

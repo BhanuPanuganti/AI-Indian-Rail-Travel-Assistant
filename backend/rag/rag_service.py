@@ -106,10 +106,7 @@ def answer_question(
 
     start = time.perf_counter()
 
-    results = rerank(
-        query=question,
-        candidate_k=15,
-    )
+    results = rerank(query=question)
 
     print(
         f"RAG RETRIEVAL + RERANK TIME: "
