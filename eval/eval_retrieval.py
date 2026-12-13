@@ -7,7 +7,7 @@ Compares, on the golden question set:
   hybrid          vector + BM25 fused with Reciprocal Rank Fusion
   hybrid+rerank   hybrid candidates re-scored by the cross-encoder (production path)
 
-Metrics: Hit@k, MRR, nDCG@k and page Recall@k for k in (1, 3, 5), plus mean
+Metrics: Hit@k, MRR, nDCG@k and page Recall@k for k in (1, 3, 5, 7), plus mean
 query latency. No LLM calls are made, so this run is free.
 
 By default the vector index is built in memory from chunks.jsonl with the same
@@ -38,12 +38,12 @@ from eval.metrics import hit_at_k, ndcg_at_k, page_recall_at_k, reciprocal_rank
 
 from backend.rag.bm25_store import bm25_search
 from backend.rag.hybrid_retriever import reciprocal_rank_fusion
-from backend.rag.reranker import score
+from backend.rag.reranker import ANSWER_PASSAGES, score
 from backend.rag.retriever import embed_texts, retrieve
 
-K_VALUES = (1, 3, 5)
+K_VALUES = (1, 3, 5, ANSWER_PASSAGES)
 CANDIDATE_K = 15   # matches rag_service.answer_question -> rerank(candidate_k=15)
-FINAL_K = 5        # matches rerank(top_k=5)
+MRR_K = 5          # cut-off for MRR
 
 
 class LocalVectorIndex:
@@ -83,7 +83,7 @@ def build_methods(vector_search):
         candidates = hybrid(query)
         scores = score(query, [c["text"] for c in candidates])
         order = sorted(range(len(candidates)), key=lambda i: float(scores[i]), reverse=True)
-        return [candidates[i] for i in order[:FINAL_K]]
+        return [candidates[i] for i in order[:ANSWER_PASSAGES]]
 
     return {
         "bm25": bm25,
@@ -115,8 +115,8 @@ def evaluate(methods: dict, dataset: list[dict], chunks: list[dict]) -> dict:
             row = {
                 "id": item["id"],
                 "latency_ms": latency_ms,
-                "mrr": reciprocal_rank(relevance[:FINAL_K]),
-                "retrieved": [f"{s} p{p}" for s, p in retrieved_pages[:FINAL_K]],
+                "mrr": reciprocal_rank(relevance[:MRR_K]),
+                "retrieved": [f"{s} p{p}" for s, p in retrieved_pages[:ANSWER_PASSAGES]],
             }
             for k in K_VALUES:
                 row[f"hit@{k}"] = hit_at_k(relevance, k)
@@ -135,23 +135,25 @@ def evaluate(methods: dict, dataset: list[dict], chunks: list[dict]) -> dict:
 
 
 def render_markdown(results: dict, n_questions: int, vector_backend: str) -> str:
-    headers = ["Method", "Hit@1", "Hit@3", "Hit@5", "MRR@5", "nDCG@5", "Recall@5", "Latency (ms)"]
+    headers = ["Method", "Hit@1", "Hit@3", "Hit@5", f"Hit@{ANSWER_PASSAGES}", "MRR@5", "nDCG@5", "Recall@5", f"Recall@{ANSWER_PASSAGES}", "Latency (ms)"]
     rows = [
         [
             name,
             r["summary"]["hit@1"],
             r["summary"]["hit@3"],
             r["summary"]["hit@5"],
+            r["summary"][f"hit@{ANSWER_PASSAGES}"],
             r["summary"]["mrr"],
             r["summary"]["ndcg@5"],
             r["summary"]["recall@5"],
+            r["summary"][f"recall@{ANSWER_PASSAGES}"],
             f"{r['summary']['latency_ms']:.0f}",
         ]
         for name, r in results.items()
     ]
 
     production = results["hybrid+rerank"]["per_question"]
-    misses = [r for r in production if r["hit@5"] == 0]
+    misses = [r for r in production if r[f"hit@{ANSWER_PASSAGES}"] == 0]
     miss_lines = "\n".join(
         f"- `{r['id']}` → retrieved {', '.join(r['retrieved'][:3])}" for r in misses
     ) or "- none"
@@ -161,7 +163,7 @@ def render_markdown(results: dict, n_questions: int, vector_backend: str) -> str
         f"{n_questions} answerable questions · vector backend: `{vector_backend}` · "
         f"relevance judged at (document, page) level.\n\n"
         f"{markdown_table(headers, rows)}\n\n"
-        f"## Production path (hybrid+rerank) misses at k=5\n\n{miss_lines}\n"
+        f"## Production path (hybrid+rerank) misses at k={ANSWER_PASSAGES}\n\n{miss_lines}\n"
     )
 
 

@@ -108,7 +108,6 @@ def answer_question(
 
     results = rerank(
         query=question,
-        top_k=5,
         candidate_k=15,
     )
 

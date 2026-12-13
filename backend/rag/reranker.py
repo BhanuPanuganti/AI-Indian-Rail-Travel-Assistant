@@ -36,6 +36,10 @@ MODEL_NAME = _HF_REPO if RERANKER_VARIANT == "full" else _QUANTIZED_NAME
 # of attention over 15 long passages; total work is the same.
 RERANK_BATCH_SIZE = int(os.getenv("RERANK_BATCH_SIZE", "4"))
 
+# Passages given to the LLM. At 5, one golden question had no correct page and
+# the "no refund within 4 hours" rule could rank 6th; 7 covers both.
+ANSWER_PASSAGES = 7
+
 _reranker = None
 
 
@@ -90,7 +94,7 @@ def score(query: str, texts: list[str]) -> list[float]:
 
 def rerank(
     query: str,
-    top_k: int = 5,
+    top_k: int = ANSWER_PASSAGES,
     candidate_k: int = 15,
 ):
 

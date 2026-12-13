@@ -17,7 +17,7 @@ User question
           → retrieve() (retriever.py)       ← Qdrant dense vector search
           → bm25_search() (bm25_store.py)   ← BM25 keyword search
         ← Reciprocal Rank Fusion (top 15 candidates)
-      ← cross-encoder reranking (top 5)
+      ← cross-encoder reranking (top 7)
     ← context building
     → LLM synthesis (Gemini / Groq fallback)
   ← answer + source citations
@@ -121,15 +121,15 @@ Steps:
 
 1. Form 15 `(query, chunk_text)` pairs.
 2. fastembed's `TextCrossEncoder` (ONNX export of `ms-marco-MiniLM-L-6-v2`) scores all pairs in one batch.
-3. Sort descending by score; keep the top **5**.
+3. Sort descending by score; keep the top **7**.
 
-**Why reranking?** Hybrid retrieval broadens recall (15 candidates). Reranking sharpens precision (top 5 for LLM context), discarding lower-relevance chunks and reducing noise in the prompt.
+**Why reranking?** Hybrid retrieval broadens recall (15 candidates). Reranking sharpens precision (top 7 for LLM context), discarding lower-relevance chunks and reducing noise in the prompt.
 
 ---
 
 ## Answer Synthesis (`rag_service.py`)
 
-The 5 reranked chunks are assembled into a structured context block:
+The 7 reranked chunks are assembled into a structured context block:
 
 ```
 SOURCE: irctc_tatkal_faq.pdf

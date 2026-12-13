@@ -41,7 +41,7 @@ flowchart LR
     TA --> DB
     TA --> RR
     RAG --> HR["Hybrid retrieval<br/>Qdrant Cloud vectors + BM25<br/>fused with RRF"]
-    HR --> RK["Cross-encoder rerank<br/>top 15 → top 5"]
+    HR --> RK["Cross-encoder rerank<br/>top 15 → top 7"]
     RK --> GEN["LLM answer<br/>with citations"]
 ```
 
@@ -52,7 +52,7 @@ flowchart LR
 | Timetable | 186k stops from the 2017 Indian Railways dataset in an indexed SQLite file; one SQL self-join finds direct trains |
 | Live status | RailRadar API, optional; cached for 5 minutes and capped at a monthly request budget so the free plan (100 requests/month) is never exceeded |
 | Retrieval | `BAAI/bge-small-en-v1.5` embeddings in Qdrant Cloud + BM25 keyword search, merged with Reciprocal Rank Fusion |
-| Reranking | `ms-marco-MiniLM-L-6-v2` cross-encoder (int8), scoring 15 candidates down to 5 |
+| Reranking | `ms-marco-MiniLM-L-6-v2` cross-encoder (int8), scoring 15 candidates down to 7 |
 | Model runtime | fastembed on ONNX Runtime (no PyTorch), so the whole backend runs in under 512 MB (peak 381 MiB measured in Docker) |
 | Chat memory | Last 20 messages for each of the 200 most recent conversations, in memory |
 | Frontend | Streamlit: search panel, live status panel, chat panel with source labels |
@@ -71,14 +71,16 @@ Offline evaluation lives in `eval/` and unit tests in `tests/`; neither runs in 
 
 ### Retrieval: which pipeline stage earns its place
 
-42 answerable questions, top 5 results, a hit counts if the retrieved chunk is from a labelled page. No LLM involved.
+42 answerable questions, a hit counts if the retrieved chunk is from a labelled page. No LLM involved.
 
-| Method | Hit@1 | Hit@3 | Hit@5 | MRR@5 | nDCG@5 | Recall@5 |
-|---|---|---|---|---|---|---|
-| BM25 only | 0.762 | 0.881 | 0.881 | 0.810 | 0.535 | 0.821 |
-| Vector only | 0.786 | 0.905 | 0.929 | 0.851 | 0.583 | 0.871 |
-| Hybrid (RRF) | 0.810 | 0.857 | 0.929 | 0.851 | 0.597 | 0.877 |
-| **Hybrid + rerank (production)** | **0.905** | **0.976** | **0.976** | **0.937** | **0.652** | **0.931** |
+| Method | Hit@1 | Hit@3 | Hit@5 | Hit@7 | MRR@5 | nDCG@5 | Recall@5 | Recall@7 |
+|---|---|---|---|---|---|---|---|---|
+| BM25 only | 0.762 | 0.881 | 0.881 | 0.881 | 0.810 | 0.535 | 0.821 | 0.829 |
+| Vector only | 0.786 | 0.905 | 0.929 | 0.952 | 0.851 | 0.583 | 0.871 | 0.883 |
+| Hybrid (RRF) | 0.810 | 0.857 | 0.929 | 0.952 | 0.851 | 0.597 | 0.877 | 0.909 |
+| **Hybrid + rerank (production)** | **0.905** | **0.976** | **0.976** | **1.000** | **0.937** | **0.652** | **0.931** | **0.970** |
+
+The LLM gets the top 7 passages. That cut-off was raised from 5 partly because of this question set, so Hit@7 is not an independent result.
 
 The reranker adds the most: +9.5 points Hit@1 over hybrid retrieval. Scores are identical against the live Qdrant collection and an in-memory index, and identical to the original PyTorch models apart from nDCG@5 (0.655 → 0.652 with the int8 reranker).
 
@@ -109,9 +111,9 @@ All five intents (train search, train details, station search, railway rules, ge
 Notes:
 
 - The judge is the same Gemini model as the generator, so treat these scores as indicative rather than absolute.
-- Citation precision is low by design: every answer lists all five reranked pages as sources, not only the pages the answer used.
+- Citation precision is low by design: every answer lists every retrieved page as a source, not only the pages the answer used.
 - During this run Gemini returned 504 timeouts 5 times and Groq answered instead; those timeouts cause the p95 latency. 1 of the 45 questions failed outright and is excluded from the averages.
-- These scores were measured before rules answers used `RAG_REASONING_EFFORT`.
+- These scores were measured before rules answers used `RAG_REASONING_EFFORT` and 7 passages instead of 5.
 - Answers missing a key fact are listed in [`eval/results/answers.md`](eval/results/answers.md).
 
 ### Tests
