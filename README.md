@@ -66,6 +66,7 @@ Offline evaluation lives in `eval/` and unit tests in `tests/`; neither runs in 
 ### Datasets
 
 - **`eval/datasets/rag_golden.jsonl`**: 45 hand-written questions over the six policy PDFs. Each answerable question is labelled with the document pages that contain the answer and the key facts a correct answer must state. 3 questions are deliberately unanswerable, to test refusals.
+- **`eval/datasets/rag_time_windows.jsonl`**: 8 refund questions with a specific number of hours ("10 hours before departure"), to check that the right refund bracket is chosen. Not part of the scores below.
 - **`eval/datasets/intent_golden.jsonl`**: 54 labelled messages across all five intents, including multi-turn follow-ups ("which one is faster?", "show me its route", "how late is it?").
 
 ### Retrieval: which pipeline stage earns its place
@@ -110,11 +111,12 @@ Notes:
 - The judge is the same Gemini model as the generator, so treat these scores as indicative rather than absolute.
 - Citation precision is low by design: every answer lists all five reranked pages as sources, not only the pages the answer used.
 - During this run Gemini returned 504 timeouts 5 times and Groq answered instead; those timeouts cause the p95 latency. 1 of the 45 questions failed outright and is excluded from the averages.
+- These scores were measured before rules answers used `RAG_REASONING_EFFORT`.
 - Answers missing a key fact are listed in [`eval/results/answers.md`](eval/results/answers.md).
 
 ### Tests
 
-90 pytest tests cover station and city-name resolution, direct-train search and de-duplication, midnight-crossing durations, ranking, the SQLite build, the RailRadar client (mocked: caching, budget, rate limits, errors), chat memory, the LLM fallback, and the evaluation metrics.
+93 pytest tests cover station and city-name resolution, direct-train search and de-duplication, midnight-crossing durations, ranking, the SQLite build, the RailRadar client (mocked: caching, budget, rate limits, errors), chat memory, the LLM fallback, the RAG answer step, and the evaluation metrics.
 
 ---
 
@@ -150,6 +152,7 @@ RAILRADAR_API_KEY=...       # optional
 |---|---|---|
 | `GEMINI_MODEL` | `gemini-3.1-flash-lite` | Primary LLM |
 | `GROQ_MODEL` | `openai/gpt-oss-20b` | Fallback LLM |
+| `RAG_REASONING_EFFORT` | `medium` | How much the LLM reasons before a rules answer; empty to turn off |
 | `RAILRADAR_MONTHLY_BUDGET` | `90` | Live-status requests allowed per month |
 | `MODEL_THREADS` | `1` | ONNX threads; raise for faster reranking on bigger machines |
 | `API_URL` (frontend) | `http://127.0.0.1:8000` | Backend URL used by the Streamlit app |
@@ -174,7 +177,7 @@ Open http://localhost:8501.
 ### 6. Test and evaluate
 
 ```bash
-pytest                                          # 90 tests, no API keys needed
+pytest                                          # 93 tests, no API keys needed
 python -m eval.eval_retrieval                   # retrieval comparison, no LLM calls
 python -m eval.eval_retrieval --vector qdrant   # same, against the live Qdrant collection
 python -m eval.eval_intent                      # intent router (1 LLM call per example)

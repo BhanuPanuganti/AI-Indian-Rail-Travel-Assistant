@@ -16,14 +16,18 @@ except ModuleNotFoundError:
     from rag.reranker import rerank
 
 try:
+    from backend.config import settings
     from backend.llm_service import llm
 except ModuleNotFoundError:
+    from config import settings
     from llm_service import llm
 
 
 def _invoke_llm(messages):
     """Invoke the shared LLM (Gemini, falling back to Groq on quota errors)."""
-    return llm.invoke(messages)
+    # Gemini 3 and Groq's gpt-oss models both accept reasoning_effort.
+    effort = settings.rag_reasoning_effort
+    return llm.invoke(messages, **({"reasoning_effort": effort} if effort else {}))
 
 
 def _extract_text(content) -> str:
@@ -59,6 +63,11 @@ Rules:
    the document itself establishes that it is current.
 5. Keep the answer clear and concise.
 6. Do NOT use HTML tags or angle brackets (< or >) in your response. Use standard quotes or parentheses instead.
+7. When a rule depends on a range (hours before departure, age, distance,
+   weight) and the user gives a specific value, first find the one range that
+   contains the value, then answer only from that range. For example, 30 is
+   inside "between 50 and 20", and 10 is not. State the range you used, and do
+   not quote the figures of ranges that do not apply.
 """
 
 

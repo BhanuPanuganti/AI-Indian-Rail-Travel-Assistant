@@ -1,0 +1,8 @@
+{"id": "cancel_72h", "question": "How much is deducted if I cancel a confirmed AC Chair Car ticket 72 hours before departure?", "relevant": [["irctc_cancellation_refund_rules.pdf", 1]], "key_facts": ["Flat charge of Rs 180 plus GST"]}
+{"id": "cancel_47h", "question": "What is the cancellation charge for a confirmed ticket 47 hours before departure?", "relevant": [["irctc_cancellation_refund_rules.pdf", 1]], "key_facts": ["25% of the fare"]}
+{"id": "cancel_20h", "question": "How much is deducted if I cancel a confirmed ticket 20 hours before departure?", "relevant": [["irctc_cancellation_refund_rules.pdf", 1]], "key_facts": ["25% of the fare"]}
+{"id": "cancel_13h", "question": "I want to cancel my confirmed ticket 13 hours before the train leaves. What will I lose?", "relevant": [["irctc_cancellation_refund_rules.pdf", 1]], "key_facts": ["25% of the fare"]}
+{"id": "cancel_11h", "question": "What is the cancellation charge for a confirmed ticket 11 hours before departure?", "relevant": [["irctc_cancellation_refund_rules.pdf", 1]], "key_facts": ["50% of the fare"]}
+{"id": "cancel_10h", "question": "What is the cancellation charge for a confirmed ticket 10 hours before departure?", "relevant": [["irctc_cancellation_refund_rules.pdf", 1]], "key_facts": ["50% of the fare"]}
+{"id": "cancel_5h", "question": "My train leaves in 5 hours. How much is deducted if I cancel my confirmed ticket now?", "relevant": [["irctc_cancellation_refund_rules.pdf", 1]], "key_facts": ["50% of the fare"]}
+{"id": "cancel_3h", "question": "Can I get a refund if I cancel a confirmed ticket 3 hours before departure?", "relevant": [["irctc_cancellation_refund_rules.pdf", 1]], "key_facts": ["No refund"]}

@@ -1,3 +1,4 @@
+import os
 import sys
 import time
 
@@ -98,7 +99,9 @@ def root():
 @app.get("/health")
 def health_check():
     return {
-        "status": "healthy"
+        "status": "healthy",
+        # Set by Render, so a deploy can be confirmed; None when run elsewhere.
+        "commit": (os.getenv("RENDER_GIT_COMMIT") or "")[:7] or None,
     }
 
 

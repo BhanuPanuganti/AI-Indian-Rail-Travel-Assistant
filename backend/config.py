@@ -14,6 +14,12 @@ class Settings(BaseSettings):
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-20b"
 
+    # How much the model thinks before answering a rules question: minimal, low,
+    # medium or high. gemini-3.1-flash-lite defaults to minimal, which sometimes
+    # put "10 hours before departure" in the wrong refund bracket. Set it to an
+    # empty string for models without this option.
+    rag_reasoning_effort: str = "medium"
+
     # Optional live running status (RailRadar). Disabled when the key is empty.
     railradar_api_key: str = ""
     railradar_base_url: str = "https://api.railradar.in"

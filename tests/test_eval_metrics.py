@@ -40,8 +40,9 @@ def test_classification_report():
     assert report["confusion"] == [[1, 1], [0, 1]]
 
 
-def test_golden_rag_labels_point_at_real_pages():
-    validate_rag_labels(load_jsonl(DATASETS_DIR / "rag_golden.jsonl"), load_chunks())
+@pytest.mark.parametrize("name", ["rag_golden", "rag_time_windows"])
+def test_golden_rag_labels_point_at_real_pages(name):
+    validate_rag_labels(load_jsonl(DATASETS_DIR / f"{name}.jsonl"), load_chunks())
 
 
 def test_golden_intent_labels_are_valid():

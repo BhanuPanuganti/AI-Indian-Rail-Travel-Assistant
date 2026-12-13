@@ -22,6 +22,7 @@ Usage:
     python -m eval.eval_answers                  # in-memory vector index
     python -m eval.eval_answers --vector qdrant  # live Qdrant collection
     python -m eval.eval_answers --limit 5 --delay 0
+    python -m eval.eval_answers --dataset rag_time_windows  # refund brackets
 """
 
 import argparse
@@ -158,6 +159,11 @@ def main():
     parser.add_argument("--limit", type=int, default=None, help="evaluate only the first N questions")
     parser.add_argument("--delay", type=float, default=8.0, help="seconds to wait between questions (2 LLM calls each)")
     parser.add_argument(
+        "--dataset",
+        default="rag_golden",
+        help="dataset in eval/datasets, without .jsonl; results of any other set are saved as answers_<name>",
+    )
+    parser.add_argument(
         "--vector",
         choices=["local", "qdrant"],
         default="local",
@@ -175,7 +181,7 @@ def main():
         vector_index = LocalVectorIndex(load_chunks())
         hybrid_retriever.retrieve = lambda query, top_k=5: vector_index.search(query, top_k)
 
-    dataset = load_jsonl(DATASETS_DIR / "rag_golden.jsonl")[: args.limit]
+    dataset = load_jsonl(DATASETS_DIR / f"{args.dataset}.jsonl")[: args.limit]
     reset_llm_stats()
 
     rows, latencies = [], []
@@ -217,7 +223,8 @@ def main():
 
     summary = summarise(rows, latencies, dict(LLM_STATS))
     markdown = render_markdown(summary, rows)
-    json_path, md_path = save_results("answers", {"summary": summary, "rows": rows}, markdown)
+    name = "answers" if args.dataset == "rag_golden" else f"answers_{args.dataset}"
+    json_path, md_path = save_results(name, {"summary": summary, "rows": rows}, markdown)
 
     print("\n" + markdown)
     print(f"Saved {json_path} and {md_path}")
