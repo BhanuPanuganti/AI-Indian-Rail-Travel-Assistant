@@ -49,8 +49,13 @@ CRITICAL RULES:
 3. If train_search returns an empty list or an "error" key, relay the error message
    from the tool clearly and helpfully. Do NOT call train_search again — just explain
    the situation to the user (e.g. station not found, no direct trains, etc.).
-4. Use train_search to find trains. Use station_search if needed. Use train_details
-   for specific route/stops.
+4. Use train_search to find trains, and pass the city or station names exactly as
+   the user gave them (e.g. origin="Bombay", destination="Madras"). It already
+   checks every main station of a city. Do NOT call station_search first and do
+   NOT replace a city with one station code: that misses trains using the city's
+   other stations. Pass a code only if the user named that station or code.
+   Use station_search only when the user asks about stations or station codes.
+   Use train_details for specific route/stops.
 5. NEVER call train_details on multiple trains at once. Only call it for the single
    recommended train, if the user specifically asks for route details.
 6. If station_search returns an "ambiguous" result, list the top station options

@@ -39,7 +39,11 @@ _STATION_AMBIGUITY_THRESHOLD = 10
 
 @tool
 def station_search(query: str) -> str:
-    """Find railway stations matching a city, station name, or station code."""
+    """Find railway stations matching a city, station name, or station code.
+
+    Only for questions about stations or station codes. Not needed before
+    train_search, which accepts city names.
+    """
 
     results = resolve_station(query)
 
@@ -112,6 +116,11 @@ def train_search(
     preference: str = "balanced",
 ) -> str:
     """Search direct trains between two cities or stations.
+
+    origin, destination: the city or station name as the user wrote it, e.g.
+    "Mumbai" or "Bombay". A city name covers all of its main stations; a
+    station code covers only that one station, so do not convert a city to a
+    code.
 
     preference must be one of: "balanced", "fastest",
     "shortest_distance", "earliest".
