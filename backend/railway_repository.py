@@ -152,8 +152,11 @@ class RailwayRepository:
     ) -> list[dict[str, Any]]:
         """
         Find direct trains from any of the origin station codes to any of
-        the destination station codes. Each train appears at most once; if
-        it serves several origin/destination pairs, the quickest is kept.
+        the destination station codes. Each train appears at most once.
+
+        Codes are given most important first. A train serving several of
+        them is shown at the most important one it stops at, so a Mumbai
+        train is listed from CSMT at 14:00, not from Dadar at 14:15.
         """
 
         origin_codes = _normalize_codes(origin)
@@ -183,6 +186,7 @@ class RailwayRepository:
         ).fetchall()
 
         best_by_train: dict[str, dict[str, Any]] = {}
+        best_keys: dict[str, tuple[int, float]] = {}
 
         for row in rows:
             train_number = row["train_no"]
@@ -211,8 +215,14 @@ class RailwayRepository:
                 "source": "static_schedule_2017",
             }
 
-            existing = best_by_train.get(train_number)
-            if existing is None or _duration_key(candidate) < _duration_key(existing):
+            # Duration only decides between equally important station pairs.
+            key = (
+                origin_codes.index(row["origin_code"])
+                + destination_codes.index(row["dest_code"]),
+                _duration_key(candidate),
+            )
+            if train_number not in best_keys or key < best_keys[train_number]:
+                best_keys[train_number] = key
                 best_by_train[train_number] = candidate
 
         return list(best_by_train.values())

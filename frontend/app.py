@@ -290,13 +290,13 @@ def search_context(data: dict) -> str:
     rec = data.get("recommended")
     if rec:
         lines.append(
-            f"Recommended: #{rec.get('train_number')} {rec.get('train_name')} | Departs {rec.get('departure_time')} "
-            f"| Arrives {rec.get('arrival_time')} | Duration {rec.get('duration')} | {rec.get('distance_km')} km"
+            f"Recommended: #{rec.get('train_number')} {rec.get('train_name')} | Departs {rec.get('departure_time')} from {rec.get('origin_name')} "
+            f"| Arrives {rec.get('arrival_time')} at {rec.get('destination_name')} | Duration {rec.get('duration')} | {rec.get('distance_km')} km"
         )
     for t in data.get("trains", [])[:6]:
         lines.append(
-            f"- #{t.get('train_number')} {t.get('train_name')} | Dep {t.get('departure_time')} "
-            f"| Arr {t.get('arrival_time')} | {t.get('duration')} | {t.get('distance_km')} km"
+            f"- #{t.get('train_number')} {t.get('train_name')} | Dep {t.get('departure_time')} from {t.get('origin_name')} "
+            f"| Arr {t.get('arrival_time')} at {t.get('destination_name')} | {t.get('duration')} | {t.get('distance_km')} km"
         )
     return "\n".join(lines)
 

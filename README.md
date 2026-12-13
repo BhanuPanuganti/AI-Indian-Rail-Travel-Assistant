@@ -114,7 +114,7 @@ Notes:
 
 ### Tests
 
-87 pytest tests cover station and city-name resolution, direct-train search and de-duplication, midnight-crossing durations, ranking, the SQLite build, the RailRadar client (mocked: caching, budget, rate limits, errors), chat memory, the LLM fallback, and the evaluation metrics.
+90 pytest tests cover station and city-name resolution, direct-train search and de-duplication, midnight-crossing durations, ranking, the SQLite build, the RailRadar client (mocked: caching, budget, rate limits, errors), chat memory, the LLM fallback, and the evaluation metrics.
 
 ---
 
@@ -174,7 +174,7 @@ Open http://localhost:8501.
 ### 6. Test and evaluate
 
 ```bash
-pytest                                          # 87 tests, no API keys needed
+pytest                                          # 90 tests, no API keys needed
 python -m eval.eval_retrieval                   # retrieval comparison, no LLM calls
 python -m eval.eval_retrieval --vector qdrant   # same, against the live Qdrant collection
 python -m eval.eval_intent                      # intent router (1 LLM call per example)

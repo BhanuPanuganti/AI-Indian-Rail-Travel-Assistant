@@ -10,6 +10,9 @@ them by text fails for a city when:
 - unrelated stations contain it ("goa" is in Goalpara, "patna" in
   Visakhapatna).
 
+Codes are listed most important first: a train that stops at several stations
+of a city is shown at the earliest one in the list.
+
 Codes are the ones used in the 2017 data (for example BCT, not today's MMCT).
 Every other query falls back to the name search in railway_repository.
 """

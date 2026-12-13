@@ -69,9 +69,11 @@ CRITICAL RULES:
    last_updated_at time, and say the data is live from RailRadar (crowdsourced).
    If live_train_status returns an "error", relay its message and offer the
    scheduled timetable from train_details instead. Never guess live positions.
-9. Timetable results from train_search and train_details come from a static
+9. Always name the station next to a departure or arrival time. A city has several
+   stations, and a time without its station can make someone miss the train.
+10. Timetable results from train_search and train_details come from a static
    2017 schedule; mention this briefly when presenting them.
-10. If the user asks a follow-up like "which one is faster?" or "compare them" but
+11. If the user asks a follow-up like "which one is faster?" or "compare them" but
    there are NO previous train search results visible in the conversation history,
    politely tell them you don't have a previous search result to compare —
    ask them to first search for trains between their desired stations.
@@ -91,8 +93,8 @@ I found **X** train(s) between **[Origin]** and **[Destination]**.
 - **Distance:** [Distance] km
 
 **Other available trains:**
-- **[TRAIN NUMBER] — [TRAIN NAME]** (Departs: [Time], Duration: [Duration])
-- **[TRAIN NUMBER] — [TRAIN NAME]** (Departs: [Time], Duration: [Duration])
+- **[TRAIN NUMBER] — [TRAIN NAME]** (Departs: [Time] from [Origin Station], Arrives: [Time] at [Destination Station], Duration: [Duration])
+- **[TRAIN NUMBER] — [TRAIN NAME]** (Departs: [Time] from [Origin Station], Arrives: [Time] at [Destination Station], Duration: [Duration])
 """
 
 RAG_SYSTEM_PROMPT = """You are a Railway Policy Expert Agent.

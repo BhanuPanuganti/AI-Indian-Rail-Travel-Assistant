@@ -256,3 +256,26 @@ def test_balanced_weighs_distance():
 
 def test_balanced_handles_missing_values():
     assert _balanced(_train("x", None), _train("y", 600, km=None), _train("z", 0, km=0)) [-1] == "x"
+
+
+# --- which station of a city is shown ---------------------------------------
+
+def _find(origin, destination, number):
+    trains = train_service.search_by_city(origin, destination)["trains"]
+    return next(t for t in trains if t["train_number"] == number)
+
+
+def test_train_is_shown_from_the_main_station_of_the_origin():
+    # 11041 leaves CSMT at 14:00 and Dadar at 14:15.
+    train = _find("Mumbai", "Chennai", "11041")
+    assert (train["origin_code"], train["departure_time"]) == ("CSMT", "14:00:00")
+
+
+def test_train_is_shown_to_the_main_station_of_the_destination():
+    train = _find("Chennai", "Mumbai", "11042")
+    assert train["destination_code"] == "CSMT"
+
+
+def test_named_station_is_kept_even_if_a_bigger_one_is_served():
+    train = _find("DR", "Chennai", "11041")
+    assert (train["origin_code"], train["departure_time"]) == ("DR", "14:15:00")
