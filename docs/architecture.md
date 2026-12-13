@@ -90,7 +90,7 @@ The CSV file at `data/railway/Train_details_22122017.csv` (≈16 MB) contains on
 `train_db.py` converts this CSV into an indexed SQLite file (`data/railway/trains.sqlite`, built at Docker build time or on first local use). `RailwayRepository` queries that file read-only, with an LRU cache of recently used routes.
 
 Train search works by:
-1. Resolving origin and destination text to station codes (exact code, or name substring for queries of 3+ characters).
+1. Resolving origin and destination text to station codes Major cities use a fixed list (`city_stations.py`), because station names miss many of them: Hyderabad also means Secunderabad and Kacheguda. Other text matches an exact code or whole words in the name, then names the dataset cut to 12 characters, then any substring (3+ characters).
 2. One SQL self-join on `stops` finds trains that call at any origin code and later at any destination code (`origin.seq < destination.seq`).
 3. Computing journey duration by walking the route between origin and destination, accounting for midnight crossovers.
 4. Keeping each train once (the quickest origin/destination pair if it matches several).

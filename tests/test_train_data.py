@@ -5,6 +5,7 @@ import json
 import pytest
 
 from backend import train_service
+from backend.city_stations import CITY_STATIONS
 from backend.format_utils import format_duration
 from backend.time_utils import calculate_route_duration, time_to_minutes
 from backend.train_ranker import normalize_preference, rank_trains
@@ -181,3 +182,77 @@ def test_build_database_from_small_csv(tmp_path):
         {"train_no": "1", "station_code": "AAA", "station_name": "Alpha", "distance": 0.0},
         {"train_no": "1", "station_code": "BBB", "station_name": "Beta", "distance": None},
     ]
+
+
+# --- city names -------------------------------------------------------------
+
+def _codes(query):
+    return [s["Station Code"] for s in train_service.resolve_station(query)]
+
+
+def test_every_listed_city_code_exists_in_the_timetable():
+    for city, codes in CITY_STATIONS.items():
+        assert _codes(city) == list(codes), city
+
+
+@pytest.mark.parametrize(
+    "old, new",
+    [("Bombay", "Mumbai"), ("Madras", "Chennai"), ("Bengaluru", "Bangalore"), ("Prayagraj", "Allahabad")],
+)
+def test_old_and_new_city_names_are_equivalent(old, new):
+    assert _codes(old) == _codes(f"  {new.upper()} ") != []
+
+
+def test_city_includes_stations_without_its_name():
+    assert {"HYB", "SC", "KCG"} <= set(_codes("hyderabad"))
+    numbers = {t["train_number"] for t in train_service.search_by_city("Hyderabad", "Delhi")["trains"]}
+    assert "12723" in numbers  # Telangana Express
+    assert "12437" in numbers  # Rajdhani, starts at Secunderabad
+
+
+def test_unrelated_stations_do_not_match_a_city():
+    assert "GLPT" not in _codes("goa")     # Goalpara, Assam
+    assert "VSKP" not in _codes("patna")   # VISAKHAPATNA(M)
+
+
+def test_whole_word_match_beats_substring_match():
+    assert _codes("MAS") == ["MAS"]
+    assert _codes("new delhi") == ["NDLS"]
+
+
+def test_names_longer_than_the_dataset_keeps_still_match():
+    assert _codes("Chennai Central") == ["MAS"]
+
+
+def test_partial_names_still_match_when_nothing_better_does():
+    assert "SC" in _codes("secunder")
+
+
+# --- balanced ranking -------------------------------------------------------
+
+def _train(number, minutes, km=1000.0, dep="18:00:00", arr="09:00:00"):
+    return {"train_number": number, "duration_minutes": minutes, "distance_km": km,
+            "departure_time": dep, "arrival_time": arr}
+
+
+def _balanced(*trains):
+    return [t["train_number"] for t in rank_trains(list(trains), "balanced")["trains"]]
+
+
+def test_balanced_prefers_civil_hours_when_times_are_close():
+    night = _train("night", 600, arr="03:00:00")
+    day = _train("day", 640)
+    assert _balanced(night, day) == ["day", "night"]
+    assert rank_trains([night, day], "fastest")["recommended_train"]["train_number"] == "night"
+
+
+def test_balanced_keeps_a_much_faster_night_train_first():
+    assert _balanced(_train("day", 900), _train("night", 600, arr="03:00:00")) == ["night", "day"]
+
+
+def test_balanced_weighs_distance():
+    assert _balanced(_train("long", 600, km=1300), _train("short", 620, km=1000)) == ["short", "long"]
+
+
+def test_balanced_handles_missing_values():
+    assert _balanced(_train("x", None), _train("y", 600, km=None), _train("z", 0, km=0)) [-1] == "x"

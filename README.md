@@ -14,7 +14,7 @@
 
 Information about Indian Railways is spread across timetables, IRCTC FAQs and rule books. This project puts it behind one conversational interface:
 
-- **Find trains** between two cities or stations, ranked by fastest, earliest, shortest distance or best overall.
+- **Find trains** between two cities or stations, ranked by fastest, earliest, shortest distance or best overall (journey time and distance, avoiding departures and arrivals between midnight and 5 am).
 - **Answer rules questions** (Tatkal, cancellation and refunds, luggage, concessions, ID proof) from six official IRCTC and Indian Railways documents, with page-level citations.
 - **Track a train live**: current position, delay and next halt.
 - **Chat across all three**, including follow-ups such as "which one is faster?" or "show me its route".
@@ -114,7 +114,7 @@ Notes:
 
 ### Tests
 
-73 pytest tests cover station resolution, direct-train search and de-duplication, midnight-crossing durations, ranking, the SQLite build, the RailRadar client (mocked: caching, budget, rate limits, errors), chat memory, the LLM fallback, and the evaluation metrics.
+87 pytest tests cover station and city-name resolution, direct-train search and de-duplication, midnight-crossing durations, ranking, the SQLite build, the RailRadar client (mocked: caching, budget, rate limits, errors), chat memory, the LLM fallback, and the evaluation metrics.
 
 ---
 
@@ -174,7 +174,7 @@ Open http://localhost:8501.
 ### 6. Test and evaluate
 
 ```bash
-pytest                                          # 73 tests, no API keys needed
+pytest                                          # 87 tests, no API keys needed
 python -m eval.eval_retrieval                   # retrieval comparison, no LLM calls
 python -m eval.eval_retrieval --vector qdrant   # same, against the live Qdrant collection
 python -m eval.eval_intent                      # intent router (1 LLM call per example)

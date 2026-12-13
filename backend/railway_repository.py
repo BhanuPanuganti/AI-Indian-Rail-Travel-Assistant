@@ -1,17 +1,23 @@
+import re
 import threading
 from functools import lru_cache
 from typing import Any
 
 try:
+    from backend.city_stations import stations_for_city
     from backend.time_utils import calculate_route_duration
     from backend.train_db import DB_FILE, connect, ensure_database
 except ModuleNotFoundError:
     # Allow running backend scripts directly from the backend directory.
+    from city_stations import stations_for_city
     from time_utils import calculate_route_duration
     from train_db import DB_FILE, connect, ensure_database
 
 
 MIN_NAME_QUERY_LENGTH = 3
+
+# The dataset cuts station names to this many characters.
+TRUNCATED_NAME_LENGTH = 12
 
 # Column names returned for route stops (kept identical to the original CSV
 # headers so the /trains/{number} API response is unchanged).
@@ -85,28 +91,57 @@ class RailwayRepository:
         if not query:
             return []
 
-        # Substring name matching only for queries long enough to be
-        # meaningful; very short queries ("a", "ne") would match thousands
-        # of stations. Exact station-code matches always apply.
-        if len(query) >= MIN_NAME_QUERY_LENGTH:
-            sql = """
-                SELECT station_code, station_name FROM stations
-                WHERE lower(station_code) = ? OR instr(name_lower, ?) > 0
-                ORDER BY first_row
-            """
-            params = (query, query)
-        else:
-            sql = """
-                SELECT station_code, station_name FROM stations
-                WHERE lower(station_code) = ?
-                ORDER BY first_row
-            """
-            params = (query,)
+        city_codes = stations_for_city(query)
+        if city_codes:
+            return self._stations_by_code(city_codes)
 
-        return [
-            {"Station Code": row["station_code"], "Station Name": row["station_name"]}
-            for row in self._conn().execute(sql, params)
-        ]
+        rows = self._conn().execute(
+            """
+            SELECT station_code, station_name, name_lower,
+                   lower(station_code) = :q AS is_code
+            FROM stations
+            WHERE lower(station_code) = :q
+               OR instr(name_lower, :q) > 0
+               OR (length(name_lower) = :cut AND instr(:q, name_lower) = 1)
+            ORDER BY first_row
+            """,
+            {"q": query, "cut": TRUNCATED_NAME_LENGTH},
+        ).fetchall()
+
+        # The best kind of match wins, so "MAS" is only Chennai Central and
+        # "agra cantt" is not diluted by partial matches: an exact code, then
+        # the query as whole words of a name, then a name the dataset cut
+        # short ("chennai central" -> "CHENNAI CENT"), then any substring.
+        by_code = [row for row in rows if row["is_code"]]
+
+        # Very short queries ("a", "ne") only ever match station codes; as
+        # name text they would match thousands of stations.
+        if by_code or len(query) < MIN_NAME_QUERY_LENGTH:
+            return _as_stations(by_code)
+
+        whole_word = re.compile(rf"(?<!\w){re.escape(query)}(?!\w)")
+        whole = [row for row in rows if whole_word.search(row["name_lower"] or "")]
+        if whole:
+            return _as_stations(whole)
+
+        truncated = [row for row in rows if query.startswith(row["name_lower"] or "\0")]
+        return _as_stations(truncated or rows)
+
+    def _stations_by_code(self, codes: tuple[str, ...]) -> list[dict[str, Any]]:
+        """One entry per code, in the given order (a code can have several spellings)."""
+
+        rows = self._conn().execute(
+            f"""
+            SELECT station_code, station_name FROM stations
+            WHERE station_code IN ({",".join("?" * len(codes))})
+            ORDER BY first_row
+            """,
+            codes,
+        ).fetchall()
+        by_code: dict[str, Any] = {}
+        for row in rows:
+            by_code.setdefault(row["station_code"], row)
+        return _as_stations([by_code[code] for code in codes if code in by_code])
 
     # -- search ---------------------------------------------------------------
 
@@ -181,6 +216,13 @@ class RailwayRepository:
                 best_by_train[train_number] = candidate
 
         return list(best_by_train.values())
+
+
+def _as_stations(rows) -> list[dict[str, Any]]:
+    return [
+        {"Station Code": row["station_code"], "Station Name": row["station_name"]}
+        for row in rows
+    ]
 
 
 def _position(route: tuple[dict, ...], seq: int) -> int | None:
